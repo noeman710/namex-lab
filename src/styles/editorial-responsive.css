@@ -1,0 +1,111 @@
+@media (max-width: 760px) {
+  .page-content .editorial-split,
+  .page-content .page-hero-lab,
+  .page-content .studio-feature,
+  .article-opening,
+  .article-chapter {
+    grid-template-columns: 1fr;
+  }
+  .page-content .editorial-split > :nth-child(2):not(.action),
+  .article-chapter-text {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .page-content .page-hero h1 {
+    font-size: clamp(3.1rem, 10.8vw, 6.5rem);
+  }
+  .page-content .section-title,
+  .page-content .section-head h2 {
+    font-size: clamp(2.4rem, 9vw, 4.4rem);
+  }
+  .page-hero-lab .material {
+    min-height: clamp(155px, 32dvh, 350px);
+  }
+  .page-content .studio-feature > div:nth-child(2) {
+    padding-left: 0;
+  }
+  .method-spread .process-score {
+    grid-template-columns: minmax(90px, 4fr) minmax(0, 7fr);
+  }
+  .process-rail button {
+    min-height: 40px;
+    padding-inline: 5px;
+    gap: 4px;
+    font-size: 0.81rem;
+  }
+  .process-chapter {
+    padding: 11px;
+  }
+  .process-chapter p {
+    font-size: 0.88rem;
+  }
+  .work-spread > .lead {
+    margin: -0.25em 0 1em;
+  }
+  .work-spread .study-caption {
+    display: block;
+    font-size: 0.82rem;
+  }
+  .work-spread .study-caption > svg {
+    display: none;
+  }
+  .work-spread .study-caption h3 {
+    font-size: 1.35rem;
+  }
+  .journal-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .journal-grid .article-link:first-child {
+    grid-row: auto;
+  }
+  .journal-grid .article-link:first-child :is(.material, .brand-art) {
+    max-height: 116px;
+  }
+  .journal-grid .article-link:not(:first-child) {
+    grid-template-columns: minmax(0, 0.4fr) minmax(0, 1fr);
+  }
+  .journal-grid .study-caption {
+    font-size: 0.82rem;
+  }
+  .journal-grid .study-caption svg {
+    display: none;
+  }
+  .journal-grid .study-caption h3 {
+    font-size: 1.15rem;
+  }
+  .discipline-grid {
+    grid-template-columns: 1fr;
+  }
+  .discipline-grid > div {
+    border-right: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 12px;
+  }
+  .article-opening .article-cover > div {
+    max-height: 23dvh;
+  }
+}
+
+@media (max-width: 760px) {
+  .journal-archive .article-grid,
+  .journal-related .article-grid {
+    grid-template-columns: 1fr;
+  }
+  .journal-archive .article-link,
+  .journal-related .article-link {
+    min-height: 84px;
+    gap: 8px;
+  }
+  .journal-archive .study-caption,
+  .journal-related .study-caption {
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+  .journal-archive .study-caption h3,
+  .journal-related .study-caption h3 {
+    margin-block: 0.2em;
+  }
+}

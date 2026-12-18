@@ -1,0 +1,291 @@
+.service-exhibit {
+  --fade: 0;
+  --exit: 0;
+  --zoom: 1;
+  position: relative;
+  z-index: 2;
+  height: 100vh;
+  height: 100dvh;
+  overflow: clip;
+  isolation: isolate;
+  --top: calc(var(--frame-top) + 2svh);
+  --bottom: 5svh;
+  --caption: clamp(130px, 20svh, 205px);
+  --spread: min(100vw - 2 * var(--pad), var(--max));
+  --art-x: calc(var(--spread) * 0.26);
+  --art-y: calc((var(--top) - var(--bottom) - var(--caption)) / 2);
+  --art-size: min(
+    var(--spread) * 0.45,
+    100dvh - var(--top) - var(--bottom) - var(--caption),
+    940px
+  );
+}
+.exhibit-content {
+  height: 100%;
+  padding-block: var(--top) var(--bottom);
+  display: grid;
+  grid-template-columns: 47% 48%;
+  justify-content: space-between;
+  grid-template-rows: auto 1fr;
+  gap: 5svh 0;
+  opacity: calc(1 - var(--fade));
+}
+.exhibit-content h2 {
+  font-size: min(8vw, 12svh, 164px);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 0.96;
+}
+.exhibit-content .script-accent {
+  display: block;
+  margin-left: 0.82em;
+  margin-top: .13em;
+  color: var(--tone);
+}
+.exhibit-choices {
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  max-height: 50svh;
+  align-self: end;
+  height: 100%;
+}
+.exhibit-choices button {
+  background: transparent;
+  display: flex;
+  gap: 0.5em;
+  padding-inline: 0.24em;
+  align-items: center;
+  font-weight: 500;
+  line-height: 1.06;
+  font-size: min(3.25vw, 5.5svh, 68px);
+  letter-spacing: -0.055em;
+  text-align: left;
+  color: #bababc;
+}
+.exhibit-choices small {
+  font-size: max(0.37em, 12px);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.exhibit-choices svg {
+  margin-left: auto;
+  width: 0.95em;
+  height: 0.95em;
+  stroke-width: 1.5;
+  opacity: 0;
+}
+.exhibit-choices button[aria-selected="true"] {
+  color: var(--tone);
+}
+.exhibit-choices button[aria-selected="true"] svg,
+.exhibit-choices button:hover svg {
+  opacity: 1;
+}
+.exhibit-choices button:focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: 2px;
+}
+.exhibit-choices button > .color-layers {
+  inset: 3px 0;
+  border-radius: 0.35em;
+}
+.exhibit-text {
+  grid-area: 1 / 2 / 3 / 3;
+  display: grid;
+  align-items: end;
+  border-radius: var(--card-radius);
+  background: var(--tone);
+  color: var(--carbon);
+}
+.exhibit-copy {
+  min-height: var(--caption);
+  align-content: center;
+  padding: 0 5% 2svh;
+  text-align: center;
+}
+.exhibit-copy p {
+  max-width: 34ch;
+  margin: 0 auto 2svh;
+  font-size: clamp(17px, min(1.75vw, 3svh), 32px);
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+.exhibit-copy .action {
+  background: var(--carbon);
+  color: white;
+}
+.exhibit-art {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: calc(-50% + var(--art-x) * (1 - var(--exit)))
+    calc(-50% + var(--art-y) * (1 - var(--exit)));
+  width: var(--art-size);
+  aspect-ratio: 1;
+  cursor: var(--grab-cursor, grab);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.exhibit-art:active {
+  cursor: var(--grabbing-cursor, grabbing);
+}
+.service-sculpture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  scale: var(--zoom);
+  pointer-events: none;
+}
+.service-sculpture[data-fallback] {
+  background: conic-gradient(
+    from 25deg,
+    white,
+    #464852,
+    white,
+    var(--tone),
+    #262833,
+    white,
+    #666875,
+    white
+  );
+  mask: radial-gradient(
+    circle,
+    transparent 37%,
+    black 38% 65%,
+    transparent 66%
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .exhibit-text {
+    transition: background-color 400ms ease;
+  }
+  .exhibit-content .script-accent {
+    transition: color 400ms ease;
+  }
+  .exhibit-choices svg {
+    transition: opacity 240ms;
+  }
+  .exhibit-copy[data-state="active"] {
+    animation: exhibit-copy-in 340ms ease-out;
+  }
+  @keyframes exhibit-copy-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
+@media (max-width: 1024px) and (orientation: portrait) {
+  .service-exhibit {
+    --top: var(--frame-top);
+    --bottom: 2svh;
+    --title: min(10vw, 6svh);
+    --caption: clamp(104px, 15svh, 145px);
+    --card: 49svh;
+    --art-x: 0px;
+    --art-y: calc(
+      var(--top) + var(--title) + 2svh + (var(--card) - var(--caption)) / 2 -
+        50dvh
+    );
+    --art-size: min(82vw, var(--card) - var(--caption));
+  }
+  .exhibit-content {
+    grid-template-columns: 100%;
+    grid-template-rows: var(--title) var(--card) 1fr;
+    row-gap: 2svh;
+  }
+  .exhibit-content h2 {
+    font-size: var(--title);
+    text-align: center;
+  }
+  .exhibit-content .script-accent {
+    display: inline;
+    margin: 0;
+  }
+  .exhibit-text {
+    grid-area: 2 / 1;
+  }
+  .exhibit-copy {
+    padding: 0 4% 10px;
+  }
+  .exhibit-copy p {
+    font-size: clamp(15px, 2.15svh, 21px);
+    margin-bottom: 1svh;
+  }
+  .exhibit-choices button {
+    font-size: min(6.7vw, 3.6svh);
+  }
+  .exhibit-choices svg {
+    rotate: -90deg;
+  }
+}
+@media (max-height: 599px) {
+  .service-exhibit {
+    height: max(100svh, 480px);
+    --top: 56px;
+    --caption: 126px;
+  }
+  .exhibit-copy p {
+    font-size: 15px;
+  }
+  .exhibit-choices {
+    max-height: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+  html[data-hydrated] .supporting:has(+ .solution-band)::after {
+    content: "";
+    display: block;
+    height: 270dvh;
+  }
+  .service-exhibit {
+    position: sticky;
+    top: 0;
+  }
+  .service-exhibit[data-finished] {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  html[data-hydrated] .supporting + .solution-band {
+    margin-top: -100dvh;
+  }
+  html[data-hydrated]
+    .supporting:has(+ .solution-band)
+    .service-exhibit::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      circle at center,
+      transparent var(--portal-radius, 0px),
+      var(--paper) var(--portal-radius, 0px)
+    );
+  }
+  html[data-hydrated] .supporting + .solution-band > .service-score {
+    translate: 0 var(--portal-shift, 0px);
+  }
+  @supports (animation-timeline: view()) and
+    (animation-range: entry 0% entry 100%) {
+    html[data-hydrated] .supporting + .solution-band {
+      view-timeline: --core-entry block;
+      view-timeline-inset: 0;
+    }
+    /* Cancel the incoming section's movement until it reaches the top. */
+    html[data-hydrated] .supporting + .solution-band > .service-score {
+      animation: hold-core linear both;
+      animation-timeline: --core-entry;
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes hold-core {
+      from {
+        translate: 0 -100dvh;
+      }
+      to {
+        translate: none;
+      }
+    }
+  }
+}

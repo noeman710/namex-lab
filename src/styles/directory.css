@@ -1,0 +1,317 @@
+.footer.shell {
+  padding-block: clamp(64px, 8vw, 140px) 0;
+  font-size: clamp(1rem, 1.4vw, 1.65rem);
+  letter-spacing: -0.028em;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(44px, 7vw, 140px);
+  margin-bottom: clamp(48px, 4.5vw, 90px);
+}
+.footer a {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  min-height: 42px;
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.18;
+  text-decoration: none;
+}
+.footer a svg {
+  flex: none;
+}
+.footer-post {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  margin-inline: 2%;
+  color: var(--carbon);
+}
+.footer-post::before,
+.footer-post::after,
+.footer-letter {
+  border-radius: clamp(18px, 4cqw, 36px);
+  border: 2px solid var(--carbon);
+}
+.footer-post::before,
+.footer-post::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--sweep-pink);
+  rotate: 4deg;
+}
+.footer-post::after {
+  background: var(--sweep-yellow);
+  rotate: 1.5deg;
+}
+.footer-letter {
+  position: relative;
+  background: #bcaaff;
+  rotate: -2.5deg;
+  padding: 7cqw;
+}
+.footer-letter h2 {
+  font-size: 13cqw;
+  letter-spacing: -0.075em;
+  font-weight: 500;
+  line-height: 1.05;
+}
+.footer-letter h2 .script-accent {
+  font-size: 1.2em;
+}
+.footer .footer-email {
+  font-size: clamp(16px, 4.15cqw, 36px);
+  letter-spacing: -0.04em;
+  margin-top: 1cqw;
+}
+.footer-stamp {
+  position: absolute;
+  width: 17%;
+  aspect-ratio: 0.86;
+  top: 9%;
+  right: 6%;
+  rotate: 9deg;
+  padding: 1.5cqw;
+  isolation: isolate;
+}
+.footer-stamp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fffdf5;
+  mask:
+    radial-gradient(circle at center, transparent 0.64cqw, #000 0.72cqw) 1cqw
+      1cqw/2cqw 2cqw add,
+    linear-gradient(#000 0 0) center/calc(100% - 2cqw) calc(100% - 2cqw)
+      no-repeat;
+}
+.footer-stamp span {
+  display: block;
+  height: 100%;
+  background: var(--sweep-lime);
+  border: 1px solid;
+}
+.footer-stamp span::before {
+  content: "";
+  position: absolute;
+  inset: 22%;
+  background: currentColor;
+  mask: url("/brand/symbol.svg") center/contain no-repeat;
+}
+.footer-send {
+  display: flex;
+  align-items: center;
+  gap: 5%;
+  margin-top: 4cqw;
+}
+.footer .footer-project {
+  padding: 0.95em 1.4em;
+  gap: 0.85em;
+  font-size: clamp(14px, 3cqw, 23px);
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  background: var(--carbon);
+  color: white;
+  white-space: nowrap;
+}
+.footer .footer-project > .color-layers,
+.footer .back-top > .color-layers {
+  inset: 0;
+}
+.footer-flight {
+  width: 43%;
+  min-width: 0;
+  overflow: visible;
+}
+.footer-directory {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: clamp(20px, 2vw, 44px) 6%;
+}
+.footer-directory h2 {
+  font-size: clamp(14px, 1vw, 18px);
+  color: #aaa;
+  margin-bottom: 0.9em;
+  letter-spacing: 0;
+}
+.footer-directory nav:not(.footer-social) a {
+  min-height: clamp(42px, 3vw, 60px);
+}
+.footer-social {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 1em;
+  padding-top: clamp(12px, 1.4vw, 26px);
+  font-size: clamp(15px, 1.15vw, 21px);
+}
+.footer-social svg {
+  color: var(--sweep-lime);
+}
+.footer-social a:is(:hover, :focus-visible) svg {
+  color: inherit;
+}
+.footer-brand {
+  position: relative;
+  aspect-ratio: 1175 / 240;
+}
+.footer-symbol {
+  position: absolute;
+  /* The 1175 × 240 SVG has 17 extra units on each side in the 3D scene. */
+  inset: -7.08333% -1.44681%;
+  pointer-events: none;
+}
+.footer-symbol canvas[data-ready] {
+  clip-path: none;
+  cursor: var(--link-cursor, pointer);
+}
+.footer-symbol span {
+  mask-size: 97.19% auto;
+}
+.footer .footer-logo {
+  position: absolute;
+  inset: 0;
+  width: auto;
+}
+.footer-logo:focus-visible {
+  outline-offset: 8px;
+}
+.footer-base,
+.footer-base nav {
+  display: flex;
+  align-items: center;
+  gap: 0 1.6em;
+  flex-wrap: wrap;
+}
+.footer-base {
+  justify-content: space-between;
+  margin-top: var(--space-group);
+  padding-top: 1.4rem;
+  color: #ccc;
+  font-size: clamp(14px, 1vw, 18px);
+  letter-spacing: -0.01em;
+}
+.footer .back-top {
+  padding: 0.8em 1.25em;
+  gap: 0.75em;
+  color: var(--carbon);
+  background: var(--chalk);
+  font-weight: 600;
+}
+.footer .back-top:focus-visible {
+  outline-color: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .footer-post::before,
+  .footer-post::after,
+  .footer-letter,
+  .footer-stamp {
+    transition:
+      rotate 0.6s cubic-bezier(0.2, 0.8, 0.25, 1),
+      translate 0.6s cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+  .footer-post:is(:hover, :focus-within)::before {
+    rotate: 7deg;
+  }
+  .footer-post:is(:hover, :focus-within)::after {
+    rotate: 3deg;
+  }
+  .footer-post:is(:hover, :focus-within) .footer-letter {
+    rotate: -4deg;
+    translate: 0 -2%;
+  }
+  .footer-post:is(:hover, :focus-within) .footer-stamp {
+    rotate: -5deg;
+  }
+  .footer-post:is(:hover, :focus-within) .footer-flight path:first-child {
+    animation: post-flight 1s linear infinite;
+  }
+  @keyframes post-flight {
+    to {
+      stroke-dashoffset: -30;
+    }
+  }
+}
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+  .footer-post {
+    width: min(93%, 540px);
+    justify-self: center;
+  }
+  .footer-directory {
+    width: min(100%, 640px);
+    justify-self: center;
+    font-size: clamp(16px, 3vw, 22px);
+  }
+  .footer-base nav {
+    order: -1;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0 12px;
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 520px) {
+  .footer-directory {
+    grid-template-columns: 0.75fr 1.25fr;
+    column-gap: 4%;
+  }
+  .footer-directory a {
+    padding-block: 0.45em;
+  }
+  .footer-social {
+    grid-template-columns: inherit;
+    column-gap: inherit;
+  }
+  .footer-base nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-base {
+    margin-top: 28px;
+    padding-top: 12px;
+  }
+  .footer-base nav a:nth-child(even) {
+    justify-self: end;
+  }
+}
+
+.footer .footer-project:focus-visible {
+  outline-color: var(--carbon);
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer .footer-letter a:not(.action):is(:hover, :focus-visible) {
+    color: var(--carbon);
+    background: white;
+  }
+}
+/* Let the directory take over from the compact navigation at the end of a page. */
+.corner-frame[data-compact]:has(~ main .section-progress[data-footer]):not(
+    :has(.site-menu, :focus-visible)
+  )
+  > .corner {
+  transform: translateY(-180%);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .corner-frame:has(~ main .footer) > .corner {
+    transition:
+      translate 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.35s ease,
+      opacity 0.25s ease;
+  }
+  .corner-frame:has(~ main .footer):has(:focus-visible) > .corner {
+    transition: none;
+  }
+}

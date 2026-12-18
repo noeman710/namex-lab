@@ -1,0 +1,118 @@
+@media (prefers-reduced-motion: no-preference) {
+  :where(a[href], button):focus-visible:not(
+      :disabled,
+      .corner-top-left a,
+      .portfolio-opening h1 a,
+      .portfolio-item,
+      .method-panels button,
+      .objective-select,
+      .case-trigger,
+      .accordion-trigger,
+      .site-menu *
+    ) {
+    animation: interaction-clarify 260ms ease-out;
+  }
+
+  .process-chapter[data-state="active"] {
+    animation: panel-clarify 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :where(a[href], button):hover:not(
+      :disabled,
+      .corner-top-left a,
+      .portfolio-opening h1 a,
+      .portfolio-item,
+      .method-panels button,
+      .objective-select,
+      .case-trigger,
+      .accordion-trigger,
+      .site-menu *
+    ) {
+    animation: interaction-clarify 260ms ease-out;
+  }
+}
+
+@keyframes interaction-clarify {
+  from {
+    filter: blur(0.9px);
+  }
+  to {
+    filter: blur(0px);
+  }
+}
+
+@keyframes panel-clarify {
+  from {
+    opacity: 0.48;
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip: text) {
+    [data-ink-reveal] {
+      background-image: linear-gradient(
+        105deg,
+        currentColor 28%,
+        var(--sweep-blue) 36%,
+        var(--sweep-violet) 41%,
+        var(--sweep-pink) 46%,
+        var(--sweep-orange) 51%,
+        var(--sweep-yellow) 56%,
+        var(--sweep-lime) 61%,
+        var(--sweep-white) 66%,
+        currentColor 72%
+      );
+      background-size: 350% 100%;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: heading-ink 1050ms cubic-bezier(0.25, 0.55, 0.35, 1) both;
+    }
+    /* Script ascenders and tails extend outside the heading background. */
+    [data-ink-reveal] .script-accent {
+      -webkit-text-fill-color: currentColor;
+      animation: script-ink 950ms ease-in-out;
+    }
+    @keyframes script-ink {
+      0%,
+      100% {
+        color: inherit;
+      }
+      16% {
+        color: var(--sweep-blue);
+      }
+      27% {
+        color: var(--sweep-violet);
+      }
+      38% {
+        color: var(--sweep-pink);
+      }
+      49% {
+        color: var(--sweep-orange);
+      }
+      60% {
+        color: var(--sweep-yellow);
+      }
+      71% {
+        color: var(--sweep-lime);
+      }
+      85% {
+        color: var(--sweep-white);
+      }
+    }
+    @keyframes heading-ink {
+      from {
+        background-position: 100% 50%;
+      }
+      to {
+        background-position: 0% 50%;
+      }
+    }
+  }
+}

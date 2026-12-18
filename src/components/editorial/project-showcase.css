@@ -1,0 +1,184 @@
+.project-showcase header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: var(--space-group);
+}
+.project-showcase .section-title {
+  margin: 0;
+}
+.project-strip {
+  --gap: clamp(10px, 1vw, 20px);
+  --inset: clamp(20px, 2.2vw, 42px);
+  display: flex;
+  gap: var(--gap);
+  height: clamp(380px, min(41vw, 65svh), 760px);
+  container-type: inline-size;
+}
+.project-strip .portfolio-item {
+  position: relative;
+  min-width: 0;
+  flex: 1 1 0;
+  border-radius: var(--card-radius);
+  overflow: clip;
+  background: #191919;
+  color: white;
+  text-decoration: none;
+  --open: 0;
+}
+/* Keep the image and ripple at their final size as the frame opens. */
+.project-strip .portfolio-media {
+  width: calc(
+    (100cqw - (var(--projects) - 1) * var(--gap)) * 4 / (var(--projects) + 3)
+  );
+  left: 50%;
+  translate: -50% 0;
+}
+.project-strip img {
+  object-fit: cover;
+}
+.project-strip .portfolio-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#0005, transparent 30%, #0001 48%, #000d),
+    rgb(0 0 0 / calc(0.28 * (1 - var(--open))));
+  pointer-events: none;
+}
+.project-ordinal,
+.project-spine,
+.project-detail {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+.project-ordinal {
+  top: var(--inset);
+  left: var(--inset);
+  font-size: clamp(14px, 1.15vw, 22px);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.project-spine {
+  left: 50%;
+  bottom: var(--inset);
+  writing-mode: vertical-rl;
+  transform: translateX(-50%) rotate(180deg);
+  white-space: nowrap;
+  font-size: clamp(28px, 2.65vw, 54px);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  font-weight: 500;
+  opacity: calc(1 - var(--open));
+}
+.project-detail {
+  bottom: var(--inset);
+  left: var(--inset);
+  right: var(--inset);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  opacity: var(--open);
+  translate: 0 calc(12px * (1 - var(--open)));
+  white-space: nowrap;
+}
+.project-strip .project-detail h3 {
+  font-size: clamp(36px, 4.3vw, 82px);
+  letter-spacing: -0.055em;
+  line-height: 1;
+  margin: 0 0 0.18em;
+}
+.project-strip .project-detail p {
+  color: #eee;
+  font-size: clamp(14px, 1.1vw, 20px);
+  font-weight: 480;
+  line-height: 1.3;
+}
+.project-detail p span {
+  opacity: 0.6;
+  margin-inline: 0.32em;
+}
+.project-detail svg {
+  flex: none;
+  width: clamp(44px, 4.2vw, 72px);
+  height: auto;
+  padding: 0.65em;
+  border-radius: 50%;
+  background: white;
+  color: var(--carbon);
+}
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  .project-strip:not(:has(:focus-visible)) .portfolio-item:hover,
+  .project-strip .portfolio-item:focus-visible,
+  .project-strip:not(:has(.portfolio-item:hover, :focus-visible))
+    .portfolio-item:first-child {
+    flex-grow: 4;
+    --open: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-strip .portfolio-item {
+    transition: flex-grow 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .project-detail {
+    transition:
+      opacity 140ms ease calc(var(--open) * 180ms),
+      translate 360ms ease;
+  }
+  .project-spine {
+    transition: opacity 130ms ease calc((1 - var(--open)) * 180ms);
+  }
+}
+@media (max-width: 900px), (hover: none), (pointer: coarse) {
+  .project-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: auto;
+  }
+  .project-strip .portfolio-item {
+    --open: 1;
+    aspect-ratio: 1.12;
+  }
+  .project-strip .portfolio-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    aspect-ratio: 2;
+  }
+  .project-strip .portfolio-media {
+    width: 100%;
+  }
+  .project-detail {
+    white-space: normal;
+  }
+  .project-spine {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  .project-showcase header .action {
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+  .project-strip {
+    grid-template-columns: minmax(0, 1fr);
+    --inset: 18px;
+    gap: 18px;
+  }
+  .project-strip .portfolio-item,
+  .project-strip .portfolio-item:last-child:nth-child(odd) {
+    aspect-ratio: 1.32;
+  }
+  .project-strip .project-detail h3 {
+    font-size: clamp(30px, 8vw, 44px);
+  }
+  .project-strip .project-detail p {
+    font-size: 13px;
+  }
+  .project-detail svg {
+    width: 38px;
+    padding: 7px;
+  }
+}

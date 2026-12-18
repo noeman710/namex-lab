@@ -1,0 +1,357 @@
+.studio-form {
+  max-width: 660px;
+  min-width: 0;
+}
+.studio-form h3,
+.confirmation h3 {
+  font-size: clamp(1.55rem, 3.1vw, 2.75rem);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin: 0.4rem 0 1.25rem;
+}
+.form-notice {
+  border-left: 2px solid var(--ink);
+  padding-left: 0.75rem;
+  margin-bottom: var(--space-copy);
+  color: var(--body-muted);
+}
+.form-notice a,
+.lead a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.form-progress {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 0.8rem;
+}
+.form-progress span {
+  flex: 1;
+  height: 3px;
+  background: var(--control-edge);
+}
+.form-progress span[data-progress="true"] {
+  background: var(--ink);
+}
+/* Shared form and catalog controls */
+.form-field,
+.filter-label {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-detail);
+}
+.form-field {
+  margin-bottom: var(--space-copy);
+}
+.filter-label {
+  flex: 1 1 14rem;
+  max-width: 24rem;
+}
+.filter-label,
+.form-field label {
+  color: var(--chalk);
+  font-size: 0.94rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+:is(.form-field, .filter-label) :is(input, .studio-select, textarea) {
+  --field-accent: var(--sweep-lime);
+  width: 100%;
+  min-width: 0;
+  min-height: 3.5rem;
+  padding: 0.9rem 1.1rem;
+  background-color: #181818;
+  color: var(--chalk);
+  border: 1px solid #444;
+  border-radius: 1rem;
+  font: 450 1.0625rem/1.45 var(--font-primary);
+  letter-spacing: -0.01em;
+  caret-color: var(--field-accent);
+}
+:is(.form-field, .filter-label) ::placeholder {
+  color: #aaa;
+  opacity: 1;
+}
+/* The option list is portalled outside the field to avoid clipping. */
+:is(.form-field, .filter-label) .studio-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0.55rem 0.65rem 0.55rem 1.1rem;
+  text-align: left;
+  cursor: var(--link-cursor, pointer);
+}
+.studio-select[data-placeholder] > span:first-child {
+  color: #bbb;
+}
+.studio-select-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #303030;
+  color: white;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.studio-select[data-state="open"] .studio-select-icon {
+  background: var(--sweep-lime);
+  color: var(--carbon);
+}
+.studio-select[data-state="open"] svg {
+  transform: rotate(180deg);
+}
+.studio-options {
+  z-index: 60;
+  width: var(--radix-select-trigger-width);
+  max-width: var(--radix-select-content-available-width);
+  max-height: min(24rem, var(--radix-select-content-available-height));
+  border-radius: 1.3rem;
+  border: 1px solid #404040;
+  background: #181818;
+  color: var(--chalk);
+  box-shadow: 0 18px 50px #0008;
+  overflow: hidden;
+  transform-origin: var(--radix-select-content-transform-origin);
+}
+.studio-options-list {
+  padding: 6px;
+  overscroll-behavior: contain;
+}
+.studio-option {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0.75rem;
+  min-height: 48px;
+  font: 500 1rem/1.3 var(--font-primary);
+  letter-spacing: -0.015em;
+  border-radius: 0.95rem;
+  cursor: var(--link-cursor, pointer);
+  user-select: none;
+  outline: none;
+  overflow-wrap: anywhere;
+}
+.studio-option[data-state="checked"] {
+  color: var(--sweep-lime);
+}
+@media (max-height: 700px) {
+  .studio-option {
+    min-height: 44px;
+    padding-block: 0.6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .studio-option[data-highlighted] {
+    color: var(--carbon);
+    background: var(--chalk);
+  }
+  .studio-option[data-highlighted][data-state="checked"] {
+    background: var(--sweep-lime);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio-option {
+    transition: color 200ms 450ms;
+  }
+  .studio-option:is([data-highlighted], [data-picked]) {
+    color: var(--carbon);
+    transition-delay: 390ms;
+  }
+  /* Keep the current sweep running while Radix closes the list. */
+  .studio-options[data-state="closed"]:has([data-picked]) {
+    animation: options-exit 220ms ease-in var(--sweep-remaining, 560ms) both;
+    pointer-events: none;
+  }
+  @keyframes options-exit {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+  }
+  .studio-select-icon {
+    transition: color 200ms 380ms;
+  }
+  .studio-select-icon svg {
+    transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .studio-select-icon .color-layers > span {
+    width: 160%;
+    aspect-ratio: 1;
+    left: -30%;
+    top: 100%;
+    transition: transform 680ms cubic-bezier(0.4, 0, 0.48, 1)
+      calc((6 - var(--i)) * 49ms);
+  }
+  .studio-select[data-state="closed"]:is(:hover, :focus-visible)
+    .color-layers
+    > span {
+    transform: translateY(-81%);
+    transition-delay: calc(var(--i) * 58ms);
+  }
+  .studio-select[data-state="closed"]:is(:hover, :focus-visible)
+    .studio-select-icon {
+    color: var(--carbon);
+    transition-delay: 300ms;
+  }
+  .studio-options[data-state="open"] {
+    animation: options-enter 220ms cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+  @keyframes options-enter {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+.form-field textarea {
+  resize: vertical;
+  min-height: 9rem;
+}
+.form-field input[type="file"] {
+  padding: 0.5rem;
+  font-size: 0.95rem;
+  text-overflow: ellipsis;
+  cursor: var(--link-cursor, pointer);
+}
+.form-field input::file-selector-button {
+  border-radius: 100vmax;
+  margin-right: 0.8rem;
+  padding: 0.6rem 1rem;
+  font: 600 0.88rem/1.35 var(--font-primary);
+  cursor: var(--link-cursor, pointer);
+}
+.search-field {
+  min-width: 0;
+  display: flex;
+  position: relative;
+  align-items: center;
+}
+.search-field svg {
+  position: absolute;
+  left: 1.1rem;
+  color: #bbb;
+  pointer-events: none;
+}
+.filter-label .search-field input {
+  padding-left: 2.9rem;
+}
+.search-field:focus-within svg {
+  color: var(--sweep-lime);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.form-field, .filter-label) :is(input, .studio-select, textarea) {
+    transition:
+      background-color 180ms,
+      border-color 180ms,
+      box-shadow 220ms;
+  }
+}
+@media (hover: hover) {
+  :is(.form-field, .filter-label) :is(input, .studio-select, textarea):hover {
+    background-color: #202020;
+    border-color: #777;
+  }
+}
+.form-field :is(input, .studio-select, textarea)[aria-invalid="true"] {
+  --field-accent: #ff9681;
+  border-color: var(--field-accent);
+}
+:is(.form-field, .filter-label) :is(input, .studio-select, textarea):focus {
+  outline: 2px solid transparent;
+  background-color: #1d1d1d;
+  border-color: var(--field-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--field-accent) 13%, transparent);
+}
+@media (forced-colors: active) {
+  .studio-option[data-highlighted] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+.field-error {
+  color: #ff9681;
+  font-weight: 500;
+}
+.field-hint,
+.field-error {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.field-hint {
+  color: var(--body-muted);
+}
+.studio-form > .field-error + .actions {
+  margin-top: var(--space-copy);
+}
+.form-review {
+  margin-bottom: var(--space-copy);
+}
+.form-review > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: start;
+  padding-block: 0.7rem;
+}
+.form-review dt {
+  font-size: 0.85rem;
+  color: var(--body-muted);
+}
+.form-review dd {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  margin-bottom: 0.3rem;
+}
+.form-review button {
+  padding: 0 1rem;
+  border-radius: 100vmax;
+}
+.confirmation {
+  padding-block: 1.1rem;
+}
+.confirmation p {
+  margin-bottom: 1rem;
+}
+
+/* Keep the review actionable in the fixed viewport. Long answers still paginate. */
+.form-review {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(10px, 2vw, 24px);
+}
+.form-review > div {
+  align-items: start;
+  padding-block: 6px;
+}
+.form-review > div:nth-child(3) {
+  grid-column: 1 / -1;
+}
+.form-review > div:nth-child(4) > div,
+.form-review > div:nth-child(5) > div {
+  display: grid;
+  gap: 3px;
+}
+.form-review button {
+  min-height: 38px;
+}
+@media (max-width: 450px) {
+  .form-review {
+    grid-template-columns: 1fr;
+  }
+}

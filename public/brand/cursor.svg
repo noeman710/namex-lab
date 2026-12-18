@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="38" viewBox="0 0 36 38" stroke-linejoin="round">
+  <defs>
+    <path id="arrow" d="M3 3 29 17Q30 18 28.5 18.5L18.9 19.8 24 28.7Q24.7 30 23.4 30.7L19.8 32.6Q18.6 33.2 17.9 32L13 22.6 6.6 29Q5.4 30 5.3 28.3Z"/>
+  </defs>
+  <use href="#arrow" stroke="white" stroke-width="5.4"/>
+  <use href="#arrow" x="2" y="2" stroke="white" stroke-width="4"/>
+  <use href="#arrow" x="2" y="2" fill="#b6a2ff" stroke="#080808" stroke-width="1.6"/>
+  <use href="#arrow" fill="#cbfa61" stroke="#080808" stroke-width="1.8"/>
+  <path fill="#080808" d="M12 10Q12.5 15 17.5 15.5 12.5 16 12 21 11.5 16 6.5 15.5 11.5 15 12 10"/>
+</svg>

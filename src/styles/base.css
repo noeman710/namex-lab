@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: Satoshi;
+  src: url("/fonts/satoshi-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Birds of Paradise";
+  src:
+    local("BirdsofParadise-PersonaluseOnly"),
+    local("Birds of Paradise - Personal use Only"), local("Birds of Paradise");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Great Vibes";
+  src: url("/fonts/great-vibes-latin.woff2") format("woff2");
+  /* Match the lowercase height of Birds of Paradise in the fallback face. */
+  size-adjust: 122%;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --font-script: "Great Vibes", cursive;
+  --font-primary: Satoshi, Arial, sans-serif;
+  --carbon: #080808;
+  --chalk: #f2f2f2;
+  --slate: #303030;
+  --line: #a3a3a3;
+  --soft-line: #cccccc;
+  --pad: clamp(1.125rem, 4vw, 5.5rem);
+  /* Increase spacing as the relationship between elements becomes looser. */
+  --space-detail: 0.5rem;
+  --space-item: clamp(0.75rem, 1vw, 1rem);
+  --space-copy: clamp(1.25rem, 1.8vw, 2rem);
+  --space-group: clamp(1.75rem, 3.2vw, 3.75rem);
+  --space-column: clamp(2rem, 5vw, 6rem);
+  --section: clamp(4.5rem, 9vw, 11rem);
+  --max: 1840px;
+  --ink: var(--chalk);
+  --paper: var(--carbon);
+  --body-muted: var(--soft-line);
+  --card-radius: clamp(16px, 1.5vw, 24px);
+  --control-edge: #737373;
+  color-scheme: dark;
+  accent-color: var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* The personal-use face stays on the designer’s machine. */
+html[data-local-preview] {
+  --font-script: "Birds of Paradise", "Great Vibes", cursive;
+}
+.script-accent {
+  font-family: var(--font-script);
+  /* The script lowercase measures 0.44em against Satoshi's 0.50em. */
+  font-size: 1.15em;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+  line-height: 1;
+}
+* {
+  box-sizing: border-box;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+html {
+  scrollbar-width: none;
+  font-family: var(--font-primary);
+  --scroll-inset: 90px;
+  scroll-padding-top: var(--scroll-inset);
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 450 1rem/1.5 var(--font-primary);
+}
+main {
+  min-height: 65vh;
+}
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-weight: 550;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+[role="heading"],
+.accordion-trigger,
+.case-name,
+.method-label,
+.objective-label,
+.register-copy strong,
+.register-caption,
+.ring-copy strong,
+.route-title,
+.section-progress span {
+  text-transform: capitalize;
+}
+/* The hero wordmark is also drawn onto the ripple canvas. */
+.portfolio-opening h1,
+.case-summary {
+  text-transform: none;
+}
+a {
+  color: inherit;
+}
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+.action,
+.portfolio-all,
+input::file-selector-button {
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+}
+/* Native cursor images keep the click point in sync during scroll and motion. */
+@media (any-hover: hover) and (any-pointer: fine) and (forced-colors: none) {
+  html {
+    --link-cursor: url("/brand/pointer.svg") 14 3, pointer;
+    --grab-cursor: url("/brand/grab.svg") 20 21, grab;
+    --grabbing-cursor: url("/brand/grabbing.svg") 20 21, grabbing;
+    --arrow-cursor: url("/brand/cursor.svg") 3 3, auto;
+    cursor: var(--arrow-cursor);
+  }
+}
+a[href],
+button {
+  cursor: var(--link-cursor, pointer);
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+[data-title]:focus,
+.studio-form h3:focus,
+.confirmation h3:focus,
+main:focus {
+  outline: none;
+}
+::selection {
+  color: var(--chalk);
+  background: var(--slate);
+}
+[hidden] {
+  display: none !important;
+}
+
+.shell {
+  width: min(100% - 2 * var(--pad), var(--max));
+  margin-inline: auto;
+}
+.prose {
+  max-width: 65ch;
+  font-size: clamp(1.075rem, 1.85vw, 1.4rem);
+}
+.prose > * + * {
+  margin-top: 0.85em;
+}
+.prose > .action {
+  display: flex;
+  margin-top: var(--space-copy);
+}
+.prose a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}
+.lead {
+  font-size: clamp(1.09rem, 2vw, 1.65rem);
+  line-height: 1.43;
+  max-width: 48ch;
+}
+.meta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em 1em;
+}
+.meta {
+  font-size: 0.875rem;
+  color: var(--body-muted);
+  line-height: 1.45;
+}
+.plain-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.plain-list li {
+  padding: 17px 0;
+  font-size: clamp(1.05rem, 2vw, 1.32rem);
+}
+
+.skip {
+  position: fixed;
+  left: var(--pad);
+  top: 10px;
+  z-index: 200;
+  transform: translateY(-200%);
+  background: var(--carbon);
+  color: var(--chalk);
+  padding: 12px 16px;
+}
+.skip:focus {
+  transform: none;
+}
+.actions {
+  display: flex;
+  gap: var(--space-item);
+  flex-wrap: wrap;
+  align-items: center;
+}
+.action {
+  border-radius: 100vmax;
+  display: inline-flex;
+  gap: 0.65rem;
+  justify-content: center;
+  text-align: center;
+  vertical-align: middle;
+  align-items: center;
+  white-space: normal;
+  text-decoration: none;
+}
+.action svg {
+  display: block;
+  flex-shrink: 0;
+  transform-origin: center;
+}
+.action:focus-visible {
+  outline-color: var(--ink);
+}
+.action:active {
+  opacity: 0.78;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .action,
+  .index-list a {
+    transition:
+      color 0.19s,
+      background-color 0.19s,
+      border-color 0.19s,
+      transform 0.22s;
+  }
+}

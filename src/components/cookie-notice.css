@@ -1,0 +1,101 @@
+.cookie-notice {
+  position: absolute;
+  z-index: 30;
+  --edge: clamp(12px, 2vw, 32px);
+  right: var(--edge);
+  top: calc(100svh - max(var(--edge), env(safe-area-inset-bottom)));
+  translate: 0 -100%;
+  width: min(370px, 100% - 2 * var(--edge));
+  padding: 22px;
+  background: #bda5ff;
+  border-radius: 26px;
+  color: var(--carbon);
+  box-shadow: 0 8px 40px #0002;
+}
+/* The looping work index starts in the middle of its scroll range. */
+.cookie-notice:has(~ main .project-loop) {
+  position: fixed;
+}
+html[data-refresh-loading] .cookie-notice,
+.corner-frame:has(.site-menu) ~ .cookie-notice {
+  display: none;
+}
+.cookie-notice > svg {
+  position: absolute;
+  width: 74px;
+  top: -22px;
+  right: 14px;
+  rotate: 12deg;
+}
+.cookie-notice h2 {
+  font-size: clamp(21px, 6.3vw, 28px);
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+  font-weight: 550;
+}
+.cookie-notice p {
+  font-size: 16px;
+  line-height: 1.26;
+  margin-block: 12px 16px;
+  letter-spacing: -0.02em;
+}
+.cookie-notice div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cookie-notice a,
+.cookie-notice button {
+  font-size: 15px;
+  font-weight: 550;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.cookie-notice a {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.cookie-notice button {
+  position: relative;
+  isolation: isolate;
+  border-radius: 99px;
+  padding-inline: 32px;
+  color: white;
+  background: var(--carbon);
+}
+.cookie-notice :focus-visible {
+  outline: 2px solid var(--carbon);
+  outline-offset: 3px;
+}
+@media (max-width: 480px), (max-height: 520px) {
+  .cookie-notice {
+    padding: 16px 18px;
+    border-radius: 20px;
+  }
+  .cookie-notice p {
+    font-size: 14px;
+    margin-block: 8px;
+  }
+  .cookie-notice > svg {
+    width: 60px;
+    top: -16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cookie-notice {
+    animation: notice-rise 500ms 400ms cubic-bezier(0.2, 0.85, 0.3, 1) backwards;
+  }
+  .cookie-notice > svg {
+    transition: rotate 360ms cubic-bezier(0.2, 1.5, 0.4, 1);
+  }
+  .cookie-notice:hover > svg {
+    rotate: -9deg;
+  }
+  @keyframes notice-rise {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+  }
+}

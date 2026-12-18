@@ -1,0 +1,23 @@
+.terms-page .editorial-split {
+  padding-block: clamp(2rem, 4vw, 5rem);
+}
+.terms-page .editorial-split .section-title {
+  max-width: none;
+  font-size: clamp(1.8rem, 3.5vw, 4.25rem);
+  line-height: 1.06;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.terms-page .prose {
+  line-height: 1.5;
+}
+.terms-page .prose ul {
+  list-style: disc;
+  padding-inline-start: 1.2em;
+}
+.terms-page .prose li + li {
+  margin-top: 0.35em;
+}
+.terms-page .prose li::marker {
+  color: #bda5ff;
+}

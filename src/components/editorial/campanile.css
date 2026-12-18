@@ -1,0 +1,177 @@
+/* The document is the only scroll container. The final viewport releases
+   the pinned carousel into the following section. */
+html[data-hydrated] .campanile-section:has(.campanile[data-single="false"]) {
+  height: calc(100svh + var(--steps) * clamp(240px, 50svh, 560px));
+}
+.campanile {
+  --width: min(51vw, 70svh, 900px);
+  --height: calc(var(--width) / 1.33);
+  --stage: min(
+    calc(var(--height) * 2.1),
+    100svh - var(--frame-top) - var(--frame-bottom)
+  );
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  align-content: center;
+  padding-top: var(--frame-top);
+  padding-bottom: var(--frame-bottom);
+  --gap: clamp(1.8rem, 3vw, 4rem);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--width) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--gap);
+}
+.campanile-window {
+  position: relative;
+  height: var(--stage);
+  overflow: clip;
+  user-select: none;
+  cursor: var(--grab-cursor, grab);
+  mask-image: linear-gradient(transparent, black 10% 90%, transparent);
+}
+.campanile-window[data-dragging] {
+  cursor: var(--grabbing-cursor, grabbing);
+}
+.campanile-deck :is(a, canvas) {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: var(--height);
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  -webkit-user-drag: none;
+}
+.campanile-deck a:not([data-focused="true"]) {
+  opacity: 0;
+}
+.campanile-deck a[data-focused="true"] {
+  z-index: 100;
+}
+.campanile-window[data-dragging] a {
+  cursor: var(--grabbing-cursor, grabbing);
+}
+.campanile-deck img {
+  pointer-events: none;
+  object-fit: cover;
+}
+.campanile-deck canvas {
+  pointer-events: none;
+  z-index: 101;
+  visibility: hidden;
+}
+.campanile-title,
+.campanile-caption {
+  display: grid;
+  align-content: end;
+  height: var(--height);
+  gap: var(--space-item);
+  position: relative;
+  max-width: 32ch;
+}
+.campanile-title {
+  justify-self: end;
+  text-align: right;
+}
+.campanile-title::after,
+.campanile-caption::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 1px;
+  background: var(--chalk);
+}
+.campanile-title::after {
+  right: calc(11px - var(--gap));
+}
+.campanile-caption::before {
+  left: calc(11px - var(--gap));
+}
+.campanile-title > span,
+.campanile-caption > span {
+  font-size: 0.875rem;
+  color: var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.campanile-title a {
+  display: inline-block;
+}
+.campanile-title h2 {
+  font-size: clamp(1.4rem, 2.45vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.campanile-caption p {
+  font-size: clamp(1rem, 1.45vw, 1.55rem);
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+  color: var(--body-muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .campanile-title h2,
+  .campanile-caption {
+    animation: insight-in 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes insight-in {
+    from {
+      opacity: 0.25;
+      transform: translateY(3px);
+    }
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .campanile {
+    --width: min(92vw, max(160px, (100svh - 22rem) / 1.08));
+    --stage: min(var(--height) * 1.9, max(176px, 100svh - 22rem));
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--stage) 5.5rem 6rem;
+    justify-items: center;
+    row-gap: var(--space-item);
+  }
+  .campanile-window {
+    grid-row: 1;
+    width: var(--width);
+  }
+  .campanile-title,
+  .campanile-caption {
+    align-self: start;
+    justify-self: center;
+    text-align: center;
+    height: auto;
+    gap: var(--space-detail);
+    max-width: 36ch;
+  }
+  .campanile-title::after,
+  .campanile-caption::before {
+    display: none;
+  }
+  .campanile-title h2 {
+    font-size: clamp(1.5rem, 6vw, 2.25rem);
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .campanile {
+    --width: min(45vw, 64svh);
+    --stage: calc(var(--height) * 2.1);
+    --gap: 1.5rem;
+    padding-block: 0;
+  }
+  .campanile-title,
+  .campanile-caption {
+    height: auto;
+    align-content: center;
+  }
+  .campanile-title h2 {
+    font-size: clamp(1rem, 3vw, 1.4rem);
+  }
+  .campanile-caption p {
+    font-size: 0.9rem;
+  }
+}

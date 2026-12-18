@@ -1,0 +1,221 @@
+.ring-track {
+  margin-top: var(--space-group);
+}
+.solution-ring {
+  height: 100svh;
+  overflow: clip;
+  padding: var(--frame-top) 0 max(2svh, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(10px, 2.3svh, 28px);
+  --pitch: calc(1turn / var(--count));
+  --face: min(48vw, 69svh);
+  --depth: calc(var(--face) * 0.54 / tan(var(--pitch) / 2));
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-hydrated] .ring-track::after {
+    content: "";
+    display: block;
+    height: clamp(1440px, 285svh, 3200px);
+  }
+  .solution-ring {
+    position: sticky;
+    top: 0;
+  }
+}
+.ring-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: var(--pad);
+}
+.ring-heading h2 {
+  font-size: clamp(1.65rem, min(5vw, 7svh), 6rem);
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+.ring-view {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  perspective: calc(var(--face) * 4.5);
+  touch-action: pan-y pinch-zoom;
+}
+.ring-wheel {
+  width: var(--face);
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(-1 * var(--depth)))
+    rotateY(calc(-1 * var(--rest) * var(--pitch)));
+}
+.ring-face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  backface-visibility: hidden;
+  transform: rotateY(calc(var(--i) * var(--pitch))) translateZ(var(--depth));
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(20px, min(3.5vw, 4svh), 58px);
+  background: #191919;
+  color: white;
+}
+.ring-face img {
+  z-index: -2;
+  object-fit: cover;
+}
+.ring-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(transparent 12%, #0002 32%, #000c 80%, #000e);
+}
+.ring-number {
+  background: var(--accent);
+  color: var(--carbon);
+  display: grid;
+  place-items: center;
+  width: 3em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: clamp(14px, 1.3vw, 24px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ring-face:first-child .ring-number {
+  color: white;
+}
+.ring-copy strong {
+  display: block;
+  font-size: min(5.5vw, 7.7svh);
+  line-height: 0.99;
+  font-weight: 470;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+.ring-copy p {
+  max-width: 35ch;
+  font-size: clamp(1rem, min(1.5vw, 2.35svh), 1.6rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  margin-block: 1.8svh 2.8svh;
+}
+.ring-shade,
+.ring-pick {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.ring-shade {
+  pointer-events: none;
+  background: #08080888;
+}
+.ring-face[data-state="active"] .ring-shade {
+  opacity: 0;
+}
+.ring-pick {
+  background: transparent;
+}
+.ring-controls,
+.ring-controls [role="tablist"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ring-controls {
+  gap: 1rem;
+}
+.ring-controls > button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.ring-controls > button:disabled {
+  cursor: var(--arrow-cursor, default);
+  opacity: 0.4;
+}
+.ring-controls [role="tab"] {
+  display: grid;
+  place-items: center;
+  width: clamp(24px, 3vw, 46px);
+  height: 44px;
+  background: transparent;
+}
+.ring-controls [role="tab"]::before {
+  content: "";
+  height: 12px;
+  transform: scaleY(0.5);
+  width: 75%;
+  border-radius: 8px;
+  background: var(--accent);
+  opacity: 0.7;
+}
+.ring-controls [role="tab"]:is(:hover, [aria-selected="true"])::before {
+  transform: scaleY(1);
+  opacity: 1;
+}
+@media (max-aspect-ratio: 1/1) {
+  .solution-ring {
+    --face: 76vw;
+  }
+  .ring-copy strong {
+    font-size: min(9.1vw, 6.3svh);
+  }
+  .ring-heading .action {
+    padding-inline: 12px;
+    gap: 6px;
+  }
+  .ring-controls {
+    gap: 0.5rem;
+  }
+}
+@media (max-height: 540px) {
+  .solution-ring {
+    --face: min(60vw, 110svh);
+    gap: 6px;
+    padding-bottom: 4px;
+  }
+  .ring-face {
+    padding: 14px;
+  }
+  .ring-copy strong {
+    font-size: min(5vw, 6.5svh);
+  }
+  .ring-copy p {
+    font-size: 0.85rem;
+    margin-block: 5px;
+  }
+  .ring-number {
+    display: none;
+  }
+  .ring-face {
+    justify-content: end;
+  }
+  .ring-copy .action,
+  .ring-heading .action {
+    min-height: 34px;
+    padding: 6px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ring-controls [role="tab"]::before {
+    transition:
+      transform 220ms ease,
+      opacity 220ms ease;
+  }
+  .ring-shade {
+    transition: background-color 220ms ease;
+  }
+  .ring-face:has(.ring-pick:hover) .ring-shade {
+    background-color: #08080855;
+  }
+}

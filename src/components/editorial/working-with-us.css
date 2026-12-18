@@ -1,0 +1,75 @@
+.working-stage {
+  min-height: 100dvh;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(1rem, 4svh, 3rem);
+  padding: var(--frame-top) max(7vw, 28px) var(--frame-bottom);
+  text-align: center;
+}
+.working-stage h2 {
+  font-size: clamp(2rem, min(4.3vw, 7svh), 6rem);
+  font-weight: 400;
+}
+.working-stage p {
+  font-size: clamp(1.5rem, min(6.25vw, 10.7svh), 9rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+@media (max-aspect-ratio: 4/5) {
+  .working-stage p {
+    font-size: min(10.4vw, 6.45svh);
+  }
+  .working-stage h2 {
+    font-size: min(8vw, 5.5svh);
+  }
+}
+@media (max-height: 480px) {
+  .working-stage p {
+    font-size: min(4.65vw, 7.5svh);
+  }
+  .working-stage h2 {
+    font-size: 6.8svh;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip: text) {
+    html[data-hydrated] .working-track::after {
+      content: "";
+      display: block;
+      height: clamp(540px, 95svh, 1100px);
+    }
+    .working-stage {
+      position: sticky;
+      top: 0;
+    }
+    :where(html[data-hydrated]) .working-stage span {
+      /* The top and bottom quarters are the resting states. */
+      --fill: clamp(0, (var(--step, 0) - var(--word)) / var(--overlap), 1);
+      display: inline-block;
+      padding: 0.14em 0.06em;
+      margin: -0.14em -0.06em;
+      color: transparent;
+      background: linear-gradient(
+        to bottom,
+        rgb(255 255 255 / 22%) 25%,
+        var(--sweep-blue) 25% 33.333%,
+        var(--sweep-violet) 33.333% 41.667%,
+        var(--sweep-pink) 41.667% 50%,
+        var(--sweep-orange) 50% 58.333%,
+        var(--sweep-yellow) 58.333% 66.667%,
+        var(--sweep-lime) 66.667% 75%,
+        var(--sweep-white) 75%
+      );
+      background-size: 100% 400%;
+      background-position: 0 calc(var(--fill) * 100%);
+      background-clip: text;
+    }
+    :where(html[data-hydrated]) .working-stage h2 span {
+      padding: 0.18em 0.24em;
+      margin: -0.18em -0.24em;
+    }
+  }
+}

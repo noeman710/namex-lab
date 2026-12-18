@@ -1,0 +1,176 @@
+:root {
+  --frame-edge: clamp(18px, 3.2vw, 54px);
+  --frame-top: max(76px, calc(env(safe-area-inset-top) + 68px));
+  --frame-bottom: max(64px, calc(env(safe-area-inset-bottom) + 58px));
+}
+
+main {
+  padding-block: var(--frame-top) var(--frame-bottom);
+}
+.footer {
+  padding-bottom: var(--frame-bottom);
+}
+.corner-frame {
+  --header-edge: var(--frame-edge);
+  --logo-width: 140px;
+  --menu-size: 44px;
+  --sound-gap: 8px;
+  position: fixed;
+  z-index: 32;
+  inset: 0;
+  pointer-events: none;
+}
+.corner {
+  position: absolute;
+  display: flex;
+  pointer-events: auto;
+  align-items: center;
+  gap: clamp(8px, 1.7vw, 29px);
+}
+.corner-top-left {
+  top: var(--menu-top);
+  left: var(--frame-edge);
+  translate: calc(var(--header-edge) - var(--frame-edge)) 0;
+}
+.corner-top-right {
+  top: max(11px, env(safe-area-inset-top));
+  right: var(--frame-edge);
+  translate: calc(var(--frame-edge) - var(--header-edge)) 0;
+}
+.corner-top-left a {
+  width: var(--logo-width);
+  height: var(--menu-size);
+  padding-inline: 9px;
+  background: white;
+  color: var(--carbon);
+  border-radius: 100vmax;
+  display: inline-flex;
+  align-items: center;
+}
+.corner-top-left .brand-wordmark {
+  width: 100%;
+}
+.route-transition {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.route-transition[data-phase="idle"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.corner-frame[data-compact] {
+  --header-edge: calc(
+    (100vw - var(--logo-width) - var(--menu-size) - 22px) / 2
+  );
+}
+.corner-frame[data-compact] > .sound-toggle {
+  display: none;
+}
+/* Reserve room for Mix only inside the open menu. */
+.corner-frame[data-compact]:has(.site-menu) {
+  --header-edge: calc(
+    (
+        100vw - var(--logo-width) - 2 * var(--menu-size) - var(--sound-gap) -
+          22px
+      ) /
+      2
+  );
+}
+.corner-frame[data-compact] .portfolio-nav {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .corner-frame > .corner {
+    transition: translate 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .corner-frame .portfolio-nav {
+    transition:
+      opacity 0.2s 0.22s,
+      visibility 0s 0.22s;
+  }
+  .corner-frame[data-compact] .portfolio-nav {
+    transition:
+      opacity 0.14s,
+      visibility 0s 0.14s;
+  }
+}
+html {
+  scroll-padding-block: var(--frame-top) var(--frame-bottom);
+}
+@media (max-width: 740px) {
+  :root {
+    --frame-edge: 15px;
+    --frame-top: max(62px, calc(env(safe-area-inset-top) + 58px));
+    --frame-bottom: max(57px, calc(env(safe-area-inset-bottom) + 54px));
+  }
+  .corner-top-right {
+    top: max(7px, env(safe-area-inset-top));
+  }
+}
+
+.corner.sound-toggle {
+  top: var(--menu-top);
+  right: calc(var(--frame-edge) + var(--menu-size) + var(--sound-gap));
+  width: var(--menu-size);
+  height: var(--menu-size);
+  justify-content: center;
+  border-radius: 50%;
+  background: #1b1b1b;
+  box-shadow: inset 0 0 0 1px #ffffff38;
+  gap: 1.5px;
+  padding: 0;
+}
+.site-menu .sound-toggle {
+  z-index: 1;
+  background: var(--carbon);
+}
+.sound-toggle span {
+  width: 2.5px;
+  height: 4px;
+  border-radius: 3px;
+  pointer-events: none;
+}
+.sound-toggle span:nth-child(2n) {
+  --level: 14px;
+  animation-delay: -0.31s;
+}
+.sound-toggle span:nth-child(3n) {
+  --level: 10px;
+  animation-delay: -0.58s;
+}
+.sound-toggle span:nth-child(4) {
+  --level: 19px;
+  animation-delay: -0.12s;
+}
+.sound-toggle span:nth-child(5) {
+  --level: 12px;
+  animation-delay: -0.46s;
+}
+.sound-toggle:is(:hover, :focus-visible, [aria-pressed="true"]) span {
+  height: var(--level, 7px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sound-toggle span {
+    transition: height 0.2s ease;
+  }
+  .sound-toggle[aria-pressed="true"] span {
+    animation-name: sound-level;
+    animation-duration: 0.72s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+  }
+  @keyframes sound-level {
+    from {
+      transform: scaleY(0.45);
+    }
+    to {
+      transform: scaleY(1.16);
+    }
+  }
+}

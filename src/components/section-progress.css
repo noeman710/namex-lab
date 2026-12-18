@@ -1,0 +1,47 @@
+.section-progress:not([hidden]) {
+  position: fixed;
+  top: 50%;
+  left: calc(var(--pad) / 2);
+  transform: translate(-50%, -50%);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  pointer-events: none;
+  user-select: none;
+  color: var(--chalk);
+  background: var(--carbon);
+  border-radius: 100px;
+  padding: 6px 1px 9px;
+}
+.section-progress svg {
+  width: clamp(15px, 1.4vw, 20px);
+  transform: rotate(-90deg);
+  stroke: #555;
+  fill: none;
+  stroke-width: 2;
+}
+.section-progress .section-fill {
+  stroke-linecap: round;
+}
+.section-progress span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: clamp(10px, 0.78vw, 12px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+  max-height: calc(100dvh - var(--frame-top) - var(--frame-bottom) - 54px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .section-progress .section-fill {
+    transition: stroke 180ms ease-out;
+  }
+}
+body:has(.site-menu) .section-progress {
+  visibility: hidden;
+}

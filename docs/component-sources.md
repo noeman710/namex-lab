@@ -1,0 +1,9 @@
+# Component sources
+
+- Radix Primitives supply the accordion, modal navigation and solutions popover. Lucide supplies functional icons. React Hook Form and Zod support the form experience. Native controls cover buttons, inputs, selects and file picking.
+- shadcn was reviewed for its unstyled component composition. Framer Marketplace, 21st, React Bits, Magic UI, Aceternity and Codrops were reviewed for interaction patterns. The site carries no Marketplace source.
+- Radix, React Hook Form, Zod, Next.js, React and Tailwind use MIT licenses. Lucide uses ISC. Satoshi uses the included ITF Free Font License. GSAP uses its [standard license](https://gsap.com/standard-license/).
+- Native scrolling drives the curved project titles. GSAP quickTo interpolates the preview position. GSAP staggers seven CSS circles during page changes.
+- The shared contact CTA adapts [HeroTunnel from the supplied Framer module](https://framer.com/m/Infinite-scroll-F3bukW.js@RFzWw3xnhlB4MeO81nW3). The local Three.js version uses 14 repeating sections with a six-column floor and ceiling, four-row walls, fog and a 70-degree perspective camera. It shares local project and editorial textures between sections. No Framer runtime or third-party images are loaded.
+- The footer adapts the [Flowbite footer examples](https://flowbite.com/docs/components/footer/) with the NamexLab wordmark, grouped links, and a separate legal row. It uses local components and CSS.
+- The partners section adapts the supplied [Framer LogoMarqueeLoop](https://framer.com/m/LogoMarqueeLoop-M0jkxZ.js@p0I9xkSaSu9mRgEZ34kl) as a CSS loop with two opposing tracks. The 19 brands and logo files in `public/partners` come from the “Trusted by” section on [LinkAlya](https://www.linkalya.com/). The list describes LinkAlya’s homepage and does not establish partnerships with NamexLab.

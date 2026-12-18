@@ -1,0 +1,220 @@
+.section.careers-culture {
+  padding-block: var(--frame-top) var(--frame-bottom);
+  scroll-margin-top: calc(-1 * var(--frame-top));
+}
+.culture-board {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: max(570px, calc(100dvh - var(--frame-top) - var(--frame-bottom)));
+  padding: 7% 12%;
+  border-radius: var(--card-radius);
+  overflow: clip;
+  background:
+    radial-gradient(circle, #ffffff20 1px, transparent 1.5px) center / 24px 24px,
+    #151515;
+}
+.culture-message {
+  text-align: center;
+  pointer-events: none;
+}
+.culture-message h2 {
+  font-size: min(8.4vw, 14svh, 160px);
+  letter-spacing: -0.075em;
+  line-height: 1;
+  font-weight: 500;
+}
+.culture-message .script-accent {
+  color: #c5b6ff;
+}
+.culture-message p {
+  margin: var(--space-group) auto var(--space-copy);
+  max-width: 36ch;
+  color: #e3e3e3;
+  font-size: clamp(18px, 1.75vw, 32px);
+  line-height: 1.28;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.culture-message .action {
+  pointer-events: auto;
+  position: relative;
+  z-index: 3;
+}
+.culture-sticker {
+  position: absolute;
+  padding: 0;
+  background: transparent;
+  rotate: calc(var(--angle) + var(--spin, 0deg));
+  cursor: var(--grab-cursor, grab);
+  touch-action: none;
+  user-select: none;
+  color: var(--carbon);
+  width: min(12%, 20svh);
+  filter: drop-shadow(0 7px 7px #0007);
+}
+.culture-sticker svg {
+  width: 100%;
+  pointer-events: none;
+}
+.culture-sticker:nth-of-type(1) {
+  --angle: -18deg;
+  top: 7%;
+  left: 5%;
+  width: min(11%, 17svh);
+}
+.culture-sticker:nth-of-type(2) {
+  --angle: 12deg;
+  top: 7%;
+  left: 83%;
+  width: min(13%, 20svh);
+}
+.culture-sticker:nth-of-type(3) {
+  --angle: -28deg;
+  top: 73%;
+  left: 9%;
+  width: min(21%, 34svh);
+}
+.culture-sticker:nth-of-type(4) {
+  --angle: 12deg;
+  top: 66%;
+  left: 77%;
+}
+.culture-sticker:active {
+  cursor: var(--grabbing-cursor, grabbing);
+  z-index: 2;
+}
+.culture-sticker:focus-visible {
+  z-index: 2;
+  outline-color: white;
+}
+.culture-reset {
+  position: absolute;
+  z-index: 3;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 100px;
+  padding-inline: 14px;
+  background: #282828;
+  color: white;
+  font-size: 14px;
+}
+.culture-reset:disabled {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .culture-sticker {
+    transition:
+      rotate 0.35s ease,
+      filter 0.24s,
+      scale 0.24s;
+  }
+  .culture-sticker[data-lifted] {
+    scale: 1.06;
+    filter: drop-shadow(0 15px 10px #0009);
+  }
+}
+.peel-hint {
+  position: absolute;
+  bottom: 24px;
+  left: 68px;
+  pointer-events: none;
+  font-size: 14px;
+  color: var(--body-muted);
+}
+@media (max-width: 760px) {
+  .peel-hint {
+    display: none;
+  }
+}
+.culture-sticker canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+  visibility: hidden;
+  max-width: none;
+}
+.culture-sticker[data-peeling] svg {
+  visibility: hidden;
+}
+.culture-sticker[data-peeling] canvas {
+  visibility: visible;
+}
+.culture-sticker[data-peeling],
+.culture-sticker[data-lifted] {
+  z-index: 2;
+}
+.culture-sticker[data-round] {
+  border-radius: 50%;
+}
+.culture-sound {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #282828;
+  color: white;
+  z-index: 3;
+}
+.culture-sound:hover {
+  background: #424242;
+}
+@media (max-width: 760px) {
+  .culture-board {
+    min-height: max(
+      448px,
+      calc(100dvh - var(--frame-top) - var(--frame-bottom))
+    );
+    padding: clamp(86px, 20vw, 144px) 6% clamp(104px, 20vw, 148px);
+    background-size: 19px 19px;
+  }
+  .culture-message h2 {
+    font-size: min(14vw, 82px);
+  }
+  .culture-message .script-accent {
+    display: block;
+    font-size: 1.3em;
+    line-height: 1.18;
+  }
+  .culture-message p {
+    font-size: clamp(16px, 4.5vw, 22px);
+    margin-top: 16px;
+  }
+  .culture-sticker {
+    width: clamp(54px, 19%, 88px);
+  }
+  .culture-sticker:nth-of-type(1) {
+    top: 5%;
+    left: 9%;
+    width: clamp(54px, 19%, 88px);
+  }
+  .culture-sticker:nth-of-type(2) {
+    top: 6%;
+    left: 67%;
+    width: min(25%, 112px);
+  }
+  .culture-sticker:nth-of-type(3) {
+    top: 83%;
+    left: 11%;
+    width: min(30%, 135px);
+  }
+  .culture-sticker:nth-of-type(4) {
+    top: 79%;
+    left: 68%;
+  }
+  .culture-reset {
+    bottom: 4px;
+    right: 4px;
+  }
+}

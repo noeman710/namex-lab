@@ -1,0 +1,141 @@
+.careers-banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  min-height: clamp(360px, 54svh, 780px);
+  padding: clamp(1.5rem, 4vw, 5rem);
+  overflow: hidden;
+  border-radius: clamp(1.5rem, 3vw, 3.75rem);
+  background: #27211f;
+  color: white;
+}
+.careers-banner img {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 50% 57%;
+}
+.careers-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, #090605ed, #1009046b 55%, transparent),
+    linear-gradient(90deg, #1009045e, transparent 70%);
+}
+.careers-banner h2 {
+  font-size: clamp(4rem, 9.4vw, 12rem);
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+  font-weight: 480;
+}
+.careers-banner .script-accent {
+  color: var(--sweep-lime);
+}
+.careers-banner p {
+  margin-top: 1.1rem;
+  max-width: 38ch;
+  font-size: clamp(1.05rem, 1.55vw, 1.8rem);
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+.careers-banner .action {
+  flex-shrink: 0;
+}
+.careers-preview h3,
+.careers-empty {
+  margin-block: var(--space-group) var(--space-item);
+  font-size: clamp(1.1rem, 1.5vw, 1.6rem);
+  letter-spacing: -0.03em;
+}
+.careers-preview h3 span {
+  color: #aaa;
+}
+.careers-roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
+  gap: var(--space-item);
+}
+.careers-roles a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(1rem, 1.7vw, 2rem);
+  height: 100%;
+  padding: clamp(1.2rem, 2.4vw, 3rem);
+  background: #18181b;
+  border-radius: var(--card-radius);
+}
+.careers-roles h4 {
+  font-size: clamp(1.55rem, 2.5vw, 3.2rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+.role-details,
+.role-details span {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+.role-details {
+  margin-top: var(--space-detail);
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: clamp(0.85rem, 1vw, 1.1rem);
+  opacity: 0.8;
+}
+.role-mark {
+  width: clamp(3.25rem, 5vw, 6rem);
+  fill: var(--sweep-lime);
+}
+.careers-roles li:nth-child(even) .role-mark {
+  fill: #bfabff;
+}
+.role-arrow {
+  width: clamp(1.4rem, 2.2vw, 2.75rem);
+  height: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .careers-roles .role-mark {
+    transition:
+      rotate 800ms cubic-bezier(0.22, 1, 0.36, 1),
+      fill 200ms 390ms;
+  }
+  .careers-roles a:is(:hover, :focus-visible) .role-mark {
+    rotate: 90deg;
+    fill: var(--carbon);
+  }
+  .role-arrow {
+    transition: translate 400ms;
+  }
+  .careers-roles a:is(:hover, :focus-visible) .role-arrow {
+    translate: 3px -3px;
+  }
+}
+@media (max-width: 700px) {
+  .careers-banner {
+    min-height: 58svh;
+    flex-direction: column;
+    justify-content: end;
+    align-items: start;
+    gap: 1.25rem;
+  }
+  .careers-banner h2 {
+    font-size: 13vw;
+  }
+  .careers-roles a {
+    padding: 1rem;
+    gap: 0.75rem;
+  }
+  .role-mark {
+    width: 10vw;
+  }
+  .role-details {
+    font-size: 0.8rem;
+  }
+}

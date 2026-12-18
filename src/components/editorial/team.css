@@ -1,0 +1,73 @@
+.lab-roster h2 {
+  font-size: var(--display);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+.lab-roster {
+  padding-top: var(--section);
+  text-align: center;
+}
+.lab-roster ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-item);
+  margin-top: var(--space-group);
+  list-style: none;
+  padding: 0;
+}
+.lab-roster li {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(14px, 1.4vw, 30px);
+  padding: clamp(26px, 3vw, 70px) 8px;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+}
+.lab-roster strong {
+  font-size: clamp(26px, 3.12vw, 68px);
+  letter-spacing: -0.055em;
+  line-height: 1.06;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.lab-role {
+  color: var(--carbon);
+  background: var(--sweep-lime);
+  border-radius: 2em;
+  padding: 0.43em 1em;
+  font-size: clamp(14px, 1.15vw, 24px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  rotate: -3deg;
+}
+.lab-roster li:nth-child(even) .lab-role {
+  rotate: 3deg;
+}
+.lab-roster li:nth-child(4n + 2) .lab-role {
+  background: #bda5ff;
+}
+.lab-roster li:nth-child(4n + 3) .lab-role {
+  background: var(--sweep-pink);
+}
+.lab-roster li:nth-child(4n) .lab-role {
+  background: var(--sweep-yellow);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lab-role {
+    transition: rotate 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lab-roster li:is(:hover, :active) .lab-role {
+    rotate: 0deg;
+  }
+}
+@media (max-width: 850px) {
+  .lab-roster ul {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .lab-roster strong {
+    font-size: clamp(28px, 8vw, 48px);
+  }
+}

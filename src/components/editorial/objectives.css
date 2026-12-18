@@ -1,0 +1,199 @@
+.objectives .section-title {
+  text-align: center;
+  text-wrap: balance;
+  margin-bottom: var(--space-group);
+}
+.objective-options {
+  display: flex;
+  gap: var(--space-item);
+}
+.objective-option[data-art="launch"] {
+  --accent: #c5b6ff;
+}
+.objective-option[data-art="layers"] {
+  --accent: #cbfa61;
+}
+.objective-option[data-art="focus"] {
+  --accent: #ffac79;
+}
+.objective-option[data-art="orbit"] {
+  --accent: #9bd7ff;
+}
+.objective-option[data-art="spark"] {
+  --accent: #ffabd5;
+}
+
+.objective-option {
+  --inset: clamp(14px, 1.45vw, 30px);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--inset);
+  border-radius: var(--card-radius);
+  background: #191919;
+  color: var(--chalk);
+}
+.objective-option[data-selected="true"] {
+  flex-grow: 2.5;
+  background: var(--accent);
+  color: var(--carbon);
+}
+.objective-select {
+  background: none;
+  color: inherit;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 1.2rem;
+  align-items: flex-start;
+}
+.objective-select::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--card-radius);
+}
+.objective-select:focus-visible {
+  outline: none;
+}
+.objective-select:focus-visible::after {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+.objective-number {
+  line-height: 44px;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.objective-art {
+  width: 100%;
+  height: clamp(10rem, 15vw, 19rem);
+  max-width: 19rem;
+  margin: auto;
+  color: var(--accent);
+}
+.objective-option[data-selected="true"] .objective-art {
+  color: inherit;
+}
+.objective-label {
+  font-size: clamp(1.16rem, 1.72vw, 2.1rem);
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  font-weight: 520;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.objective-option[data-selected="true"] .objective-label {
+  font-size: clamp(1.7rem, 2.65vw, 3.5rem);
+}
+.objective-option p {
+  margin-top: 0.8rem;
+  font-size: clamp(1rem, 1.1vw, 1.3rem);
+  line-height: 1.35;
+  max-width: 40ch;
+}
+.objective-option .objective-link:has(> .color-layers) {
+  position: absolute;
+  top: var(--inset);
+  right: var(--inset);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--carbon);
+  background: var(--accent);
+}
+.objective-option[data-selected="true"] .objective-link:has(> .color-layers) {
+  background: var(--carbon);
+  color: var(--chalk);
+}
+.objective-link:focus-visible {
+  outline-color: var(--carbon);
+}
+@media (min-width: 1000px) {
+  .objective-options {
+    container-type: inline-size;
+    min-height: clamp(460px, 36vw, 690px);
+  }
+  /* Keep the expanded copy at its final measure while the panel opens. */
+  .objective-option[data-selected="true"] .objective-label,
+  .objective-option p {
+    width: 28cqw;
+  }
+}
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .objective-option {
+    transition:
+      flex-grow 540ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 300ms,
+      color 300ms;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .objective-option[data-selected="true"] .objective-art {
+    animation: objective-turn 16s linear infinite;
+  }
+  .objective-option[data-art="layers"][data-selected="true"] .objective-art {
+    animation: objective-float 3s ease-in-out infinite alternate;
+  }
+  @keyframes objective-float {
+    to {
+      translate: 0 -5%;
+    }
+  }
+  .objective-option p {
+    animation: objective-preview 440ms ease-out both;
+  }
+  @keyframes objective-turn {
+    to {
+      rotate: 1turn;
+    }
+  }
+  @keyframes objective-preview {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+@media (max-width: 999px) {
+  .objective-options {
+    flex-direction: column;
+  }
+  .objective-option {
+    flex: none;
+    --inset: 16px;
+  }
+  .objective-option[data-selected="true"] {
+    flex: none;
+  }
+  .objective-select {
+    flex: none;
+    display: grid;
+    grid-template-columns: clamp(44px, 9vw, 78px) 1fr;
+    align-items: center;
+    gap: 14px;
+    padding-right: 54px;
+  }
+  .objective-number {
+    display: none;
+  }
+  .objective-art {
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .objective-option .objective-label,
+  .objective-option[data-selected="true"] .objective-label {
+    font-size: clamp(1.12rem, 4.5vw, 2rem);
+  }
+  .objective-option p {
+    margin-left: calc(clamp(44px, 9vw, 78px) + 14px);
+    max-width: 48ch;
+  }
+}

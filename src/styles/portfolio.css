@@ -1,0 +1,349 @@
+:root {
+  --pad: clamp(20px, 3.34vw, 72px);
+  --frame-edge: var(--pad);
+}
+.portfolio-nav,
+.portfolio-item p {
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 550;
+}
+.portfolio-nav {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: 2px;
+  pointer-events: auto;
+}
+.portfolio-nav a {
+  padding: 14px 11px;
+}
+.corner-frame:has(.site-menu) .portfolio-nav {
+  visibility: hidden;
+}
+.corner-frame {
+  --menu-top: max(16px, env(safe-area-inset-top));
+}
+.menu-trigger {
+  width: var(--menu-size);
+  top: var(--menu-top);
+  gap: 14px;
+}
+.menu-trigger .menu-mark {
+  width: 21px;
+  gap: 5px;
+}
+.menu-trigger .menu-mark span {
+  height: 1px;
+}
+.portfolio {
+  --display: clamp(48px, 5.55vw, 108px);
+}
+.portfolio-opening {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  align-content: center;
+  gap: clamp(1.5rem, 4svh, 3rem);
+  min-height: max(330px, 100svh);
+  padding-block: var(--frame-top) 1.5rem;
+  margin-top: calc(-1 * var(--frame-top));
+  overflow: clip;
+  isolation: isolate;
+  text-align: center;
+}
+.hero-symbol {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+  width: clamp(136px, min(32vw, 54svh), 600px);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.rotating-symbol :is(span, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.rotating-symbol span {
+  background: var(--symbol-color, var(--sweep-lime));
+  mask-size: 88%;
+  mask-position: center;
+  mask-repeat: no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rotating-symbol span {
+    transition: background-color 3.6s ease-in-out;
+  }
+}
+.rotating-symbol canvas {
+  visibility: hidden;
+}
+.rotating-symbol canvas[data-ready] {
+  visibility: visible;
+  pointer-events: auto;
+  clip-path: circle(47%);
+  cursor: var(--grab-cursor, grab);
+  touch-action: pan-y pinch-zoom;
+}
+.rotating-symbol canvas:active {
+  cursor: var(--grabbing-cursor, grabbing);
+}
+.rotating-symbol:has(canvas[data-ready]) span {
+  visibility: hidden;
+}
+.portfolio-opening h1 {
+  grid-area: 1 / 1;
+  width: calc(100% - 2 * var(--frame-edge));
+  font-size: 21vw;
+  font-weight: 500;
+  letter-spacing: -0.061em;
+  line-height: 0.93;
+  margin: 0;
+}
+.portfolio-opening h1 a {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  transform-origin: left center;
+}
+.portfolio-opening h1 .script-accent {
+  margin-left: 0.06em;
+}
+.portfolio-opening p {
+  z-index: 1;
+  font-size: clamp(14px, 1.1vw, 19px);
+  font-weight: 550;
+  line-height: 1.25;
+}
+.portfolio-trail {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.trail-image,
+.trail-sticker {
+  position: absolute;
+  translate: -50% -50%;
+  opacity: 0;
+}
+.trail-sticker {
+  width: clamp(88px, 11vw, 190px);
+  color: var(--carbon);
+  filter: drop-shadow(0 6px 7px #0005);
+}
+.trail-sticker svg {
+  display: block;
+  width: 100%;
+  rotate: -14deg;
+}
+.trail-sticker:is([data-sticker="Code window"], [data-sticker="Flower"]) svg {
+  rotate: 12deg;
+}
+.trail-sticker[data-sticker="Pencil"] {
+  width: clamp(150px, 18vw, 310px);
+}
+.trail-sticker[data-sticker="Pencil"] svg {
+  rotate: -27deg;
+}
+.trail-image {
+  width: clamp(120px, 18vw, 340px);
+  height: auto;
+  aspect-ratio: 1.42;
+  object-fit: cover;
+  border-radius: min(1vw, var(--card-radius));
+}
+@media (max-width: 760px) {
+  .portfolio-opening h1 .script-accent {
+    margin-left: 0.04em;
+  }
+  .hero-symbol {
+    width: min(38vw, 48svh);
+  }
+}
+@media (max-height: 520px) {
+  .portfolio-opening {
+    gap: 1rem;
+  }
+}
+.portfolio-work {
+  padding-top: var(--section);
+}
+.portfolio-work h2,
+.portfolio.page-content :is(.section-title, .section-head h2) {
+  font-size: var(--display);
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+  font-weight: 500;
+}
+.portfolio-grid {
+  margin-top: var(--space-group);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-column) var(--pad);
+  align-items: start;
+}
+.portfolio-grid > .portfolio-item:nth-child(6n + 2),
+.portfolio-grid > .portfolio-item:nth-child(6n + 3),
+.portfolio-grid > .portfolio-item:nth-child(6n + 5) {
+  grid-column: span 2;
+}
+.portfolio-cover {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+.portfolio-cover img {
+  object-fit: cover;
+}
+.work-cursor {
+  display: none;
+}
+@media (any-hover: hover) and (any-pointer: fine) {
+  .portfolio-item[data-tracking]:hover,
+  .campanile-window[data-tracking]:not([data-dragging]) a[data-focused="true"]:hover {
+    cursor: none;
+  }
+  .work-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    width: clamp(112px, 9vw, 144px);
+    aspect-ratio: 1;
+    pointer-events: none;
+    border-radius: 50%;
+    background: var(--sweep-lime);
+    border: 2px solid var(--carbon);
+    box-shadow: 0 0 0 4px white, 0 5px 12px #0004;
+    color: var(--carbon);
+    opacity: 0;
+    scale: 0.6;
+  }
+  .portfolio-item[data-tracking]:hover .work-cursor,
+  .campanile-window[data-tracking]:not([data-dragging]):has(a[data-focused="true"]:hover) + .work-cursor {
+    opacity: 1;
+    scale: 1;
+  }
+  .lab-articles .work-cursor,
+  .campanile-window + .work-cursor {
+    background: var(--sweep-pink);
+  }
+  .work-cursor > svg {
+    grid-area: 1 / 1;
+    width: 39%;
+    height: auto;
+  }
+  .work-cursor > .work-orbit {
+    width: 100%;
+    fill: currentColor;
+    font-size: 11.5px;
+    font-weight: 650;
+    letter-spacing: 0.025em;
+  }
+}
+.portfolio-item h3 {
+  font-size: clamp(25px, 2.1vw, 40px);
+  margin: var(--space-item) 0 var(--space-detail);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+.portfolio-item p {
+  color: #aaa;
+}
+.portfolio-grid > .portfolio-all:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.portfolio-all {
+  place-self: center;
+  padding: 12px 20px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 50px;
+}
+.portfolio-all:hover {
+  background: #cec2ff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-item[data-tracking]:hover .work-orbit,
+  .campanile-window[data-tracking]:not([data-dragging]):has(a[data-focused="true"]:hover) + .work-cursor .work-orbit {
+    animation: work-orbit 12s linear var(--orbit-delay, 0s) infinite;
+  }
+  @keyframes work-orbit {
+    to { transform: rotate(1turn); }
+  }
+  /* Swap card badges in one paint. Only the standalone reader fades. */
+  .campanile-window + .work-cursor {
+    transition: opacity 140ms, scale 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .portfolio-media {
+    transition:
+      scale 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.35s;
+  }
+  .portfolio-item:is([data-tracking]:hover, :focus-visible) .portfolio-media {
+    scale: 1.06;
+  }
+}
+@media (max-width: 760px) {
+  .portfolio-nav {
+    display: none;
+  }
+  .corner-frame {
+    --menu-top: max(7px, env(safe-area-inset-top));
+  }
+  .portfolio-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-column);
+  }
+  .portfolio-item {
+    width: 100%;
+  }
+  .portfolio-all {
+    align-self: center;
+  }
+  .portfolio.page-content :is(.section-title, .section-head h2) {
+    font-size: clamp(34px, 9vw, 48px);
+  }
+}
+
+.portfolio-media,
+.portfolio-ripple {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.portfolio-ripple {
+  pointer-events: none;
+  visibility: hidden;
+}
+.wordmark-baseline {
+  display: inline-block;
+  width: 0;
+  height: 0;
+}
+
+/* Keep Batiscan's tour still monochrome when the ripple canvas takes over. */
+img[src*="/batiscan-entrance.webp"],
+.portfolio-media:has(> img[src*="/batiscan-entrance.webp"]) > canvas {
+  filter: grayscale(1) contrast(1.1) brightness(0.82);
+}
+
+:is(.portfolio-cover, .editorial-cover, .service-cover):has(img[src*="/batiscan-entrance.webp"])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("/brand/batiscan-white.png") center 59% / 53% auto no-repeat,
+    rgb(0 0 0 / 57%);
+}

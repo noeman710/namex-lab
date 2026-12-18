@@ -1,0 +1,182 @@
+.service-score {
+  --poster-height: calc(
+    100svh - var(--scroll-inset) - clamp(52px, 9svh, 108px)
+  );
+  --poster-pad: clamp(1.5rem, min(5vw, 6svh), 5rem);
+  padding-block: var(--section);
+}
+.service-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: var(--space-group);
+}
+.service-heading h2 {
+  font-size: min(var(--display), 9svh);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+.service-heading .action {
+  background: #252527;
+  color: var(--chalk);
+}
+.service-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-item);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.service-stack > li {
+  pointer-events: none;
+}
+.service-poster {
+  pointer-events: auto;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  grid-template-rows: 44px 1fr 44px;
+  align-items: center;
+  gap: var(--space-item) var(--space-copy);
+  min-height: var(--poster-height);
+  padding: var(--poster-pad);
+  border-radius: clamp(1.5rem, 3vw, 4rem);
+  color: var(--carbon);
+  background: var(--service-color);
+  overflow: clip;
+  isolation: isolate;
+}
+.service-index {
+  font-size: clamp(1rem, 1.5vw, 1.5rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.service-index span {
+  opacity: 0.75;
+}
+.service-copy {
+  grid-area: 2 / 1;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-copy);
+}
+.service-copy h3 {
+  font-size: clamp(2.5rem, min(6.3vw, 10svh), 8rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.service-copy p {
+  max-width: 32ch;
+  text-wrap: pretty;
+  font-size: clamp(1.125rem, min(1.9vw, 3svh), 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.service-copy .action {
+  background: var(--carbon);
+  color: var(--chalk);
+  margin-top: var(--space-detail);
+}
+.service-artwork {
+  grid-area: 1 / 2 / -1;
+  justify-self: center;
+  width: min(100%, 62svh);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: clamp(1.5px, 0.19vw, 4px);
+  stroke-linejoin: round;
+}
+.service-next {
+  grid-area: 3 / 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+}
+.service-next:is(:hover, :focus-visible) {
+  color: var(--service-color);
+  background: var(--carbon);
+  border-color: var(--carbon);
+}
+.service-poster :focus-visible {
+  outline-color: var(--carbon);
+}
+@media (max-width: 760px) {
+  .service-heading h2 {
+    font-size: clamp(1.8rem, 7vw, 3rem);
+  }
+  .service-heading .action {
+    padding-inline: 0.85rem;
+  }
+  .service-poster {
+    grid-template-columns: minmax(0, 1fr) 44px;
+    grid-template-rows: 44px 1fr auto;
+  }
+  .service-next {
+    grid-area: 1 / 2;
+  }
+  .service-artwork {
+    grid-area: 2 / 1 / 3 / -1;
+    width: min(100%, 33svh);
+  }
+  .service-copy {
+    grid-area: 3 / 1 / 4 / -1;
+    gap: var(--space-item);
+  }
+  .service-copy h3 {
+    font-size: clamp(2rem, 10vw, 4rem);
+  }
+}
+@media (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  /* Give each poster room to stick while the following one slides over it.
+     The negative margin keeps the list's natural scroll distance. */
+  .service-stack > li:not(:last-child) {
+    padding-bottom: var(--poster-height);
+    margin-bottom: calc(-1 * var(--poster-height));
+  }
+  .service-poster {
+    position: sticky;
+    top: var(--scroll-inset);
+  }
+  @supports (animation-timeline: view()) {
+    .service-stack > li {
+      view-timeline: --poster block;
+      view-timeline-inset: var(--scroll-inset) 0;
+    }
+    .service-artwork {
+      animation: service-turn linear both;
+      animation-timeline: --poster;
+      animation-range: entry 0% exit-crossing 50%;
+    }
+    .service-stack > li:not(:last-child) .service-poster {
+      transform-origin: top center;
+      animation: service-recede linear both;
+      animation-timeline: --poster;
+      animation-range: exit-crossing 0% exit-crossing 50%;
+    }
+  }
+}
+@keyframes service-turn {
+  from {
+    transform: rotate(-45deg) scale(0.85);
+  }
+  to {
+    transform: rotate(45deg);
+  }
+}
+@keyframes service-recede {
+  to {
+    transform: scale(0.94);
+  }
+}

@@ -1,0 +1,91 @@
+.portfolio-opening h1 :is(.hero-name, .script-accent) {
+  display: inline-block;
+}
+.portfolio-opening p span {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-hero-intro] {
+    --hero-cue: 0ms;
+    --hero-ease: cubic-bezier(0.18, 0.82, 0.22, 1);
+  }
+  /* Start where the last circle begins uncovering the center of the hero. */
+  html[data-hero-intro="loader"] {
+    --hero-cue: 460ms;
+  }
+  html[data-refresh-loading="pending"],
+  html[data-refresh-loading="active"] {
+    --hero-play: paused;
+  }
+  html[data-hero-intro] .portfolio-opening .hero-name {
+    animation: hero-name-in 740ms var(--hero-ease) var(--hero-cue) backwards
+      var(--hero-play, running);
+  }
+  html[data-hero-intro] .portfolio-opening h1 .script-accent {
+    animation: hero-script-in 680ms var(--hero-ease)
+      calc(var(--hero-cue) + 180ms) backwards var(--hero-play, running);
+  }
+  html[data-hero-intro] .hero-symbol {
+    animation: hero-spin-in 840ms cubic-bezier(0.2, 0.84, 0.2, 1.15)
+      calc(var(--hero-cue) + 230ms) backwards var(--hero-play, running);
+  }
+  html[data-hero-intro] .corner-frame > :is(.corner, .portfolio-nav) {
+    animation: hero-nav-in 560ms var(--hero-ease) calc(var(--hero-cue) + 400ms)
+      backwards var(--hero-play, running);
+  }
+  html[data-hero-intro] .portfolio-opening p span {
+    animation: hero-copy-in 580ms var(--hero-ease) calc(var(--hero-cue) + 480ms)
+      backwards var(--hero-play, running);
+  }
+  html[data-hero-intro] .portfolio-opening p span:nth-child(2) {
+    animation-delay: calc(var(--hero-cue) + 555ms);
+  }
+  html[data-hero-intro] .portfolio-opening p span:last-child {
+    animation-delay: calc(var(--hero-cue) + 630ms);
+  }
+  @keyframes hero-name-in {
+    from {
+      opacity: 0;
+      transform: translateY(42%);
+      clip-path: inset(-20% -12% 88%);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      clip-path: inset(-20% -12% -20%);
+    }
+  }
+  @keyframes hero-script-in {
+    from {
+      clip-path: inset(-50% 110% -50% -10%);
+    }
+    to {
+      clip-path: inset(-50% -25% -50% -10%);
+    }
+  }
+  @keyframes hero-spin-in {
+    from {
+      opacity: 0;
+      transform: rotate(-105deg) scale(0.12);
+    }
+    35% {
+      opacity: 1;
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes hero-nav-in {
+    from {
+      opacity: 0;
+      transform: translateY(-95%);
+    }
+  }
+  @keyframes hero-copy-in {
+    from {
+      opacity: 0;
+      transform: translateY(110%);
+    }
+  }
+}

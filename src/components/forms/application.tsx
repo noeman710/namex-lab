@@ -1,4 +1,5 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { ColorLayers } from "@/components/transitions/color-layers";
 import { useRef, useState } from "react";
@@ -15,26 +16,26 @@ import {
   type ApplicationFields,
 } from "@/data/form-contracts";
 import { submissions } from "@/data/submissions";
-import { Field, Notice } from "./field";
-
-const stages = [
-  { title: "Contact details", fields: ["name", "email"] },
-  { title: "Your work", fields: ["cv", "portfolio"] },
-  { title: "Your answer", fields: ["answer"] },
-] as const satisfies readonly {
-  title: string;
-  fields: readonly (keyof ApplicationFields)[];
-}[];
+import { Field, FormProgress, PrivacyNotice } from "./field";
 
 export function Application({
-  configured,
   question,
   jobSlug = null,
 }: {
-  configured: boolean;
   question: string;
   jobSlug?: string | null;
 }) {
+  const { formsApplication: t, formExamples } = useMessages();
+
+  const stages = [
+    { title: t.contactDetails, fields: ["name", "email"] },
+    { title: t.yourWork, fields: ["cv", "portfolio"] },
+    { title: t.yourAnswer, fields: ["answer"] },
+  ] as const satisfies readonly {
+    title: string;
+    fields: readonly (keyof ApplicationFields)[];
+  }[];
+
   const router = useRouter();
   const navigate = useRouteNavigation();
   const [step, setStep] = useState(0);
@@ -74,7 +75,7 @@ export function Application({
         await submissions.application({ ...fields, cv: cv[0], jobSlug });
       } catch {
         setError("root.submission", {
-          message: "We couldn’t submit your application. Please try again.",
+          message: t.weCouldntSubmitYourApplicationPlease,
         });
         return;
       }
@@ -84,27 +85,27 @@ export function Application({
   }
   return (
     <form className="studio-form" noValidate onSubmit={submit}>
-      <Notice configured={configured} />
       <p className="meta">
-        Step {step + 1} of {stages.length}
+        {t.step} {step + 1} {t.of} {stages.length}
       </p>
+      <FormProgress steps={stages} current={step} />
       <h3 ref={title} tabIndex={-1}>
         {current.title}
       </h3>
       <div hidden={current.fields[0] !== "name"}>
-        <Field name="name" label="Name" error={errors.name?.message}>
+        <Field name="name" label={t.name} error={errors.name?.message}>
           <input
             {...control("name")}
-            placeholder="Alex Morgan"
+            placeholder={formExamples.name}
             maxLength={fieldLimits.name}
             autoComplete="off"
           />
         </Field>
-        <Field name="email" label="Email" error={errors.email?.message}>
+        <Field name="email" label={t.email} error={errors.email?.message}>
           <input
             {...control("email")}
             type="email"
-            placeholder="alex@example.com"
+            placeholder={formExamples.email}
             maxLength={fieldLimits.email}
             autoComplete="off"
           />
@@ -113,8 +114,8 @@ export function Application({
       <div hidden={current.fields[0] !== "cv"}>
         <Field
           name="cv"
-          label="CV"
-          hint={`Choose a PDF, DOC or DOCX file up to ${cvMaxMB} MB.`}
+          label={t.cV}
+          hint={t.cvHint.replace("{size}", String(cvMaxMB))}
           error={errors.cv?.message}
         >
           <input
@@ -125,13 +126,13 @@ export function Application({
         </Field>
         <Field
           name="portfolio"
-          label="Portfolio URL (optional)"
+          label={t.portfolioURLOptional}
           error={errors.portfolio?.message}
         >
           <input
             {...control("portfolio")}
             type="url"
-            placeholder="https://example.com/work"
+            placeholder={formExamples.portfolio}
             maxLength={fieldLimits.portfolio}
           />
         </Field>
@@ -159,7 +160,7 @@ export function Application({
             onClick={() => jump(step - 1)}
           >
             <ColorLayers />
-            Back
+            {t.back}
           </button>
         )}
         <button
@@ -169,13 +170,14 @@ export function Application({
         >
           <ColorLayers />
           {!finalStep
-            ? "Continue"
+            ? t.continue
             : isSubmitting
-              ? "Submitting…"
-              : "Submit application"}
+              ? t.submitting
+              : t.submitApplication}
           <ArrowRight size={17} aria-hidden="true" />
         </button>
       </div>
+      <PrivacyNotice />
     </form>
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { ColorLayers } from "@/components/transitions/color-layers";
 import { useRef, useState } from "react";
@@ -20,36 +21,34 @@ import {
 } from "@/data/form-contracts";
 import { submissions } from "@/data/submissions";
 import { inquiryObjectives, inquiryStages } from "@/content/objectives";
-import { Field, Notice } from "./field";
+import { Field, FormProgress, PrivacyNotice } from "./field";
 
-const steps = [
-  { title: "Project objective", fields: ["objective"] },
-  { title: "Project stage", fields: ["stage"] },
-  { title: "Project description", fields: ["description"] },
-  { title: "Budget and timeline", fields: ["budget", "timeline"] },
-  { title: "Contact information", fields: ["name", "email"] },
-  { title: "Review and submit", fields: [] },
-] as const satisfies readonly {
-  title: string;
-  fields: readonly FieldPath<InquiryAnswers>[];
-}[];
-const labels: Record<keyof InquiryAnswers, string> = {
-  objective: "Objective",
-  stage: "Stage",
-  description: "Description",
-  budget: "Budget",
-  timeline: "Timeline",
-  name: "Name",
-  email: "Email",
-};
+export function Inquiry({ initialObjective }: { initialObjective?: string }) {
+  const { formsInquiry: t, choices, formExamples } = useMessages();
+  const formatOption = (value: string) =>
+    choices[value as keyof typeof choices] ?? value;
 
-export function Inquiry({
-  initialObjective,
-  configured,
-}: {
-  initialObjective?: string;
-  configured: boolean;
-}) {
+  const steps = [
+    { title: t.projectObjective, fields: ["objective"] },
+    { title: t.projectStage, fields: ["stage"] },
+    { title: t.projectDescription, fields: ["description"] },
+    { title: t.budgetAndTimeline, fields: ["budget", "timeline"] },
+    { title: t.contactInformation, fields: ["name", "email"] },
+    { title: t.reviewAndSubmit, fields: [] },
+  ] as const satisfies readonly {
+    title: string;
+    fields: readonly FieldPath<InquiryAnswers>[];
+  }[];
+  const labels: Record<keyof InquiryAnswers, string> = {
+    objective: t.objective,
+    stage: t.stage,
+    description: t.description,
+    budget: t.budget,
+    timeline: t.timeline,
+    name: t.name,
+    email: t.email,
+  };
+
   const [step, setStep] = useState(0);
   const router = useRouter();
   const navigate = useRouteNavigation();
@@ -92,7 +91,7 @@ export function Inquiry({
       await submissions.inquiry(answers);
     } catch {
       setError("root.submission", {
-        message: "We couldn’t submit your inquiry. Please try again.",
+        message: t.weCouldntSubmitYourInquiryPlease,
       });
       return;
     }
@@ -117,15 +116,10 @@ export function Inquiry({
         }
       }}
     >
-      <Notice configured={configured} />
-      <div className="form-progress" aria-hidden="true">
-        {steps.map(({ title }, index) => (
-          <span key={title} data-progress={step >= index} />
-        ))}
-      </div>
       <p className="meta">
-        Step {step + 1} of {steps.length}
+        {t.step} {step + 1} {t.of} {steps.length}
       </p>
+      <FormProgress steps={steps} current={step} />
       <h3 ref={heading} tabIndex={-1}>
         {current.title}
       </h3>
@@ -139,8 +133,8 @@ export function Inquiry({
               name={field.name}
               label={
                 fieldName === "objective"
-                  ? "What are you trying to do?"
-                  : "Where are you now?"
+                  ? t.whatAreYouTryingToDo
+                  : t.whereAreYouNow
               }
               error={fieldState.error?.message}
             >
@@ -150,9 +144,10 @@ export function Inquiry({
                 invalid={fieldState.invalid}
                 placeholder={
                   fieldName === "objective"
-                    ? "Choose an objective"
-                    : "Choose a stage"
+                    ? t.chooseAnObjective
+                    : t.chooseAStage
                 }
+                formatOption={formatOption}
                 options={
                   field.name === "objective" ? inquiryObjectives : inquiryStages
                 }
@@ -164,12 +159,12 @@ export function Inquiry({
       {fieldName === "description" && (
         <Field
           name="description"
-          label="Tell us about the problem"
+          label={t.tellUsAboutTheProblem}
           error={errors.description?.message}
         >
           <textarea
             {...control("description")}
-            placeholder="What’s happening today, and what would you like to change?"
+            placeholder={t.whatsHappeningTodayAndWhatWould}
             rows={5}
             maxLength={fieldLimits.description}
           />
@@ -177,17 +172,17 @@ export function Inquiry({
       )}
       {fieldName === "budget" && (
         <>
-          <Field name="budget" label="Budget range (optional)">
+          <Field name="budget" label={t.budgetRangeOptional}>
             <input
               {...control("budget")}
-              placeholder="Amount and currency, if known"
+              placeholder={t.amountAndCurrencyIfKnown}
               maxLength={fieldLimits.budget}
             />
           </Field>
-          <Field name="timeline" label="Preferred timeline (optional)">
+          <Field name="timeline" label={t.preferredTimelineOptional}>
             <input
               {...control("timeline")}
-              placeholder="A date or time frame, if known"
+              placeholder={t.aDateOrTimeFrameIf}
               maxLength={fieldLimits.timeline}
             />
           </Field>
@@ -195,19 +190,19 @@ export function Inquiry({
       )}
       {fieldName === "name" && (
         <>
-          <Field name="name" label="Name" error={errors.name?.message}>
+          <Field name="name" label={t.name} error={errors.name?.message}>
             <input
               {...control("name")}
-              placeholder="Alex Morgan"
+              placeholder={formExamples.name}
               autoComplete="off"
               maxLength={fieldLimits.name}
             />
           </Field>
-          <Field name="email" label="Email" error={errors.email?.message}>
+          <Field name="email" label={t.email} error={errors.email?.message}>
             <input
               {...control("email")}
               type="email"
-              placeholder="alex@example.com"
+              placeholder={formExamples.email}
               autoComplete="off"
               maxLength={fieldLimits.email}
             />
@@ -222,7 +217,11 @@ export function Inquiry({
                 {fields.map((key) => (
                   <div key={key}>
                     <dt>{labels[key]}</dt>
-                    <dd>{getValues(key) || "Not specified"}</dd>
+                    <dd>
+                      {(key === "objective" || key === "stage"
+                        ? formatOption(getValues(key))
+                        : getValues(key)) || t.notSpecified}
+                    </dd>
                   </div>
                 ))}
               </div>
@@ -233,10 +232,10 @@ export function Inquiry({
                   setReviewing(true);
                   change(index);
                 }}
-                aria-label={"Edit " + title.toLowerCase()}
+                aria-label={t.edit + " " + title.toLowerCase()}
               >
                 <ColorLayers />
-                Edit
+                {t.edit}
               </button>
             </div>
           ))}
@@ -256,7 +255,7 @@ export function Inquiry({
             onClick={() => change(step - 1)}
           >
             <ColorLayers />
-            Back
+            {t.back}
           </button>
         )}
         {review ? (
@@ -267,16 +266,17 @@ export function Inquiry({
             disabled={isSubmitting}
           >
             <ColorLayers />
-            {isSubmitting ? "Submitting…" : "Submit inquiry"}
+            {isSubmitting ? t.submitting : t.submitInquiry}
             <ArrowRight size={17} aria-hidden="true" />
           </button>
         ) : (
           <button key="next" type="submit" className="action action-primary">
-            <ColorLayers /> {reviewing ? "Back to review" : "Continue"}
+            <ColorLayers /> {reviewing ? t.backToReview : t.continue}
             <ArrowRight size={17} aria-hidden="true" />
           </button>
         )}
       </div>
+      <PrivacyNotice />
     </form>
   );
 }

@@ -1,3 +1,4 @@
+import { getMessages } from "@/i18n/server";
 import { PhotoHero } from "@/components/editorial/photo-hero";
 import { TextAnchor } from "@/components/transitions/color-layers";
 import { PageContent } from "@/components/page-content";
@@ -7,37 +8,37 @@ import { Action, Section } from "@/components/ui";
 import { initialObjectiveFor } from "@/content/objectives";
 import { email } from "@/content/studio";
 
-export const metadata: Metadata = { title: "Project inquiry" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = (await getMessages()).contactProjectPage;
+  return { title: t.projectInquiry };
+}
 
 export default async function InquiryPage({
   searchParams,
 }: {
   searchParams: Promise<{ objective?: string | string[] }>;
 }) {
+  const t = (await getMessages()).contactProjectPage;
+
   const { objective } = await searchParams;
   const initialObjective = initialObjectiveFor(objective);
   return (
     <PageContent>
-      <PhotoHero title="Start a project" art="solutions" next="inquiry">
-        <p>
-          Tell us what you have in mind. You can leave budget and timing open.
-        </p>
+      <PhotoHero title={t.startAProject} art="solutions" next="inquiry">
+        <p>{t.tellUsWhatYouHaveIn}</p>
       </PhotoHero>
-      <Section id="inquiry" title="Your project" className="editorial-split">
-        <Inquiry
-          configured={Boolean(process.env.NAMEXLAB_INQUIRY_URL)}
-          initialObjective={initialObjective}
-        />
+      <Section id="inquiry" title={t.yourProject} className="editorial-split">
+        <Inquiry initialObjective={initialObjective} />
       </Section>
-      <Section id="direct" title="Prefer email?" className="editorial-split">
+      <Section id="direct" title={t.preferEmail} className="editorial-split">
         <div className="prose">
           <p>
-            Send a short note to{" "}
-            <TextAnchor href={"mailto:" + email}>{email}</TextAnchor>. Include
-            who will use the product and the first problem you’d like to solve.
+            {t.sendAShortNoteTo}{" "}
+            <TextAnchor href={"mailto:" + email}>{email}</TextAnchor>.{" "}
+            {t.includeUsers}
           </p>
           <Action href={"mailto:" + email} kind="text">
-            Email the studio
+            {t.emailTheStudio}
           </Action>
         </div>
       </Section>

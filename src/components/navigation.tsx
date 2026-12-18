@@ -1,6 +1,8 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { palette, play, toggleSound, useSiteAudio, useSound } from "./sound";
+import { LanguageSwitch } from "./language-switch";
 import { SoundMixer } from "./sound-mixer";
 import Image from "next/image";
 import { portfolioImage } from "@/lib/portfolio-image";
@@ -14,15 +16,6 @@ import { NavigationLink } from "@/components/transitions/transition-link";
 import { Brand } from "./ui";
 import type { ServiceCard } from "@/data/contracts";
 import { email, linkedIn, navigation } from "@/content/studio";
-
-const primaryLinks = [
-  { href: "/", label: "Home" },
-  { href: "/solutions", label: "Solutions" },
-  ...navigation.map((link) =>
-    link.href === "/work" ? { ...link, label: "Our Work" } : link,
-  ),
-  { href: "/contact", label: "Contact" },
-];
 
 const artwork: Record<string, string> = {
   "/": "home",
@@ -53,6 +46,7 @@ const cardStickers: Record<string, keyof typeof menuStickers> = {
 };
 
 function MenuPreview({
+  pageLabel,
   workImage,
   href,
   services,
@@ -60,12 +54,14 @@ function MenuPreview({
   href: string;
   workImage: string;
   services: MenuService[];
+  pageLabel?: string;
 }) {
-  const page = primaryLinks.find((link) => link.href === href);
+  const t = useMessages().navigation;
+
   const service = services.find((item) => "/solutions/" + item.slug === href);
   const art =
     href === "/work" ? workImage : (service?.slug ?? artwork[href] ?? "home");
-  const label = service?.name ?? page?.label ?? "Home";
+  const label = service?.name ?? pageLabel ?? t.home;
   const sticker = cardStickers[href] ?? "Smile";
   const Sticker = menuStickers[sticker];
   return (
@@ -103,14 +99,16 @@ function MenuPreview({
 }
 
 function SoundToggle() {
+  const t = useMessages().navigation;
+
   const on = useSound();
   return (
     <button
       className="corner corner-top-right sound-toggle"
       type="button"
-      aria-label="Sound effects"
+      aria-label={t.soundEffects}
       aria-pressed={on}
-      title={on ? "Mute sound" : "Enable sound"}
+      title={on ? t.muteSound : t.enableSound}
       onClick={toggleSound}
     >
       {palette.map((color) => (
@@ -152,6 +150,8 @@ export function Header({
   services: MenuService[];
   workImage: string;
 }) {
+  const { navigation: t, links } = useMessages();
+
   useSiteAudio();
   const path = usePathname();
   const [open, setOpen] = useState(false);
@@ -159,6 +159,15 @@ export function Header({
   const leaving = useRef(false);
   const preview = useRef<HTMLDivElement>(null);
   const [highlight, setHighlight] = useState<string | null>(null);
+  const primaryLinks = [
+    { href: "/", label: t.home },
+    { href: "/solutions", label: t.solutions },
+    ...navigation(links).map((link) =>
+      link.href === "/work" ? { ...link, label: t.ourWork } : link,
+    ),
+    { href: "/contact", label: t.contact },
+  ];
+
   const active = primaryLinks.find(
     ({ href }) => href === path || path.startsWith(href + "/"),
   );
@@ -225,21 +234,21 @@ export function Header({
       <div className="corner corner-top-left">
         <NavigationLink
           href="/#intro"
-          aria-label="Namexlab home"
+          aria-label={t.namexlabHome}
           onNavigate={(event) => closeFor("/#intro", event)}
         >
           <Brand />
         </NavigationLink>
       </div>
-      <nav className="portfolio-nav" aria-label="Portfolio">
+      <nav className="portfolio-nav" aria-label={t.portfolio}>
         <NavigationLink href={path === "/" ? "#selected-work" : "/work"}>
-          <span>Work</span>
+          <span>{t.work}</span>
         </NavigationLink>
         <NavigationLink href={path === "/" ? "#lab" : "/the-lab"}>
-          <span>About</span>
+          <span>{t.about}</span>
         </NavigationLink>
         <NavigationLink href="/contact">
-          <span>Contact</span>
+          <span>{t.contact}</span>
         </NavigationLink>
       </nav>
       <SoundToggle />
@@ -253,7 +262,7 @@ export function Header({
       >
         <Dialog.Trigger
           className="corner corner-top-right menu-trigger"
-          aria-label="Open menu"
+          aria-label={t.openMenu}
         >
           <ColorLayers />
           <MenuMark />
@@ -269,14 +278,15 @@ export function Header({
               }}
             >
               <ColorLayers />
-              <Dialog.Title className="sr-only">Site menu</Dialog.Title>
+              <Dialog.Title className="sr-only">{t.siteMenu}</Dialog.Title>
               <Dialog.Close
                 className="corner corner-top-right menu-trigger menu-close"
-                aria-label="Close menu"
+                aria-label={t.closeMenu}
               >
                 <ColorLayers />
                 <MenuMark />
               </Dialog.Close>
+              <LanguageSwitch />
               <SoundMixer />
               <div
                 className="site-menu-scroll"
@@ -306,7 +316,7 @@ export function Header({
                 }}
               >
                 <div className="site-menu-layout">
-                  <nav className="menu-primary" aria-label="Main navigation">
+                  <nav className="menu-primary" aria-label={t.mainNavigation}>
                     <ol>
                       {primaryLinks.map(({ href, label }, index) => (
                         <li
@@ -331,13 +341,16 @@ export function Header({
                   </nav>
                   <div className="menu-stage" ref={preview}>
                     <MenuPreview
+                      pageLabel={
+                        primaryLinks.find((link) => link.href === shown)?.label
+                      }
                       workImage={workImage}
                       href={shown}
                       services={services}
                     />
                   </div>
-                  <nav className="menu-secondary" aria-label="Services">
-                    <p>Services</p>
+                  <nav className="menu-secondary" aria-label={t.services}>
+                    <p>{t.services}</p>
                     <ul>
                       {services.map(({ slug, name }, index) => {
                         const href = "/solutions/" + slug;
@@ -373,7 +386,7 @@ export function Header({
                         closeFor("/contact/project", event)
                       }
                     >
-                      Start a project{" "}
+                      {t.startAProject}{" "}
                       <ArrowUpRight size={17} aria-hidden="true" />
                     </NavigationLink>
                   </nav>

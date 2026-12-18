@@ -1,4 +1,5 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import {
   createContext,
@@ -14,21 +15,13 @@ import { markProjectReturn } from "@/components/work/project-history";
 import { layerSurface } from "./layer-surface";
 import { ColorLayers } from "./color-layers";
 
-// Use the navigation label where the heading is a call to action.
-const routeNames: Record<string, string> = {
-  "/": "Home",
-  "/work": "Work",
-  "/contact": "Contact",
-  "/contact/project": "Project inquiry",
-  "/contact/success": "Inquiry confirmation",
-  "/careers/success": "Application confirmation",
-};
-
 type Navigate = (href: string, mode?: "push" | "replace" | "back") => boolean;
 const Navigation = createContext<Navigate>(() => false);
 export const useRouteNavigation = () => useContext(Navigation);
 
 export function RouteNavigation({ children }: { children: ReactNode }) {
+  const t = useMessages().transitionsRouteNavigation;
+
   const path = usePathname();
   const router = useRouter();
   const root = useRef<HTMLDivElement>(null);
@@ -84,6 +77,16 @@ export function RouteNavigation({ children }: { children: ReactNode }) {
     }
     const frame = requestAnimationFrame(() => {
       const title = document.querySelector<HTMLElement>("main h1[data-title]");
+      // Use the navigation label where the heading is a call to action.
+      const routeNames: Record<string, string> = {
+        "/": t.home,
+        "/work": t.work,
+        "/contact": t.contact,
+        "/contact/project": t.projectInquiry,
+        "/contact/success": t.inquiryConfirmation,
+        "/careers/success": t.applicationConfirmation,
+      };
+
       const name = routeNames[path] ?? title?.textContent?.trim();
       if (
         path !== "/work" ||
@@ -111,7 +114,7 @@ export function RouteNavigation({ children }: { children: ReactNode }) {
       );
     });
     return () => cancelAnimationFrame(frame);
-  }, [path, recover]);
+  }, [path, recover, t]);
 
   const navigate = useCallback<Navigate>(
     (href, mode = "push") => {

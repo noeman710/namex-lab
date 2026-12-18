@@ -620,3 +620,56 @@
     transform: none;
   }
 }
+
+.menu-language {
+  display: flex;
+  position: absolute;
+  z-index: 1;
+  top: var(--menu-top);
+  left: 50%;
+  translate: -50% 0;
+  height: var(--menu-size);
+  padding: 4px;
+  gap: 2px;
+  background: #101010;
+  color: white;
+  border-radius: 999px;
+}
+.menu-language button {
+  position: relative;
+  isolation: isolate;
+  border-radius: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 54px;
+  height: 100%;
+  transition: color 0.25s;
+}
+.menu-language button[aria-pressed="true"] {
+  background: var(--sweep-lime);
+  color: black;
+}
+.menu-language button:focus-visible {
+  outline: 2px solid var(--sweep-violet);
+  outline-offset: 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-language button[aria-pressed="false"]:is(:hover, :focus-visible) {
+    background: white;
+    color: black;
+  }
+}
+/* Use the shared button sweep and its foreground timing. */
+.corner-frame[data-compact]:has(.site-menu) {
+  --header-edge: var(--frame-edge);
+}
+@media (max-width: 440px) {
+  .corner-frame:has(.site-menu) {
+    --logo-width: clamp(94px, calc(50vw - 78px), 140px);
+    --header-edge: 8px;
+    --sound-gap: 4px;
+  }
+  .menu-language button {
+    min-width: 36px;
+  }
+}

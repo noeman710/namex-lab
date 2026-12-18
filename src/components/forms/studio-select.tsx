@@ -8,6 +8,7 @@ import { ColorLayers } from "@/components/transitions/color-layers";
 
 type Props = {
   id: string;
+  formatOption?: (value: string) => string;
   options: readonly string[];
   value: string;
   onChange: (value: string) => void;
@@ -32,6 +33,7 @@ function confirmOption(item: HTMLElement) {
 
 export function StudioSelect({
   id,
+  formatOption = (value) => value,
   options,
   value,
   onChange,
@@ -57,7 +59,7 @@ export function StudioSelect({
         aria-describedby={invalid ? id + "-error" : undefined}
       >
         <Select.Value placeholder={placeholder}>
-          {selected || undefined}
+          {selected ? formatOption(selected) : undefined}
         </Select.Value>
         <Select.Icon className="studio-select-icon">
           <ColorLayers />
@@ -98,7 +100,7 @@ export function StudioSelect({
                 }}
               >
                 <ColorLayers />
-                <Select.ItemText>{label}</Select.ItemText>
+                <Select.ItemText>{formatOption(label)}</Select.ItemText>
                 <Select.ItemIndicator>
                   <Check size={18} strokeWidth={2.5} aria-hidden />
                 </Select.ItemIndicator>

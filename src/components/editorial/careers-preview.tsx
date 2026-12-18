@@ -1,3 +1,4 @@
+import { getMessages } from "@/i18n/server";
 import Image from "next/image";
 import { ArrowUpRight, BriefcaseBusiness, MapPin } from "lucide-react";
 import type { Publication } from "@/data/contracts";
@@ -24,7 +25,9 @@ function RoleMark({ index }: { index: number }) {
   );
 }
 
-export function CareersPreview({ jobs }: { jobs: Publication["jobs"] }) {
+export async function CareersPreview({ jobs }: { jobs: Publication["jobs"] }) {
+  const t = (await getMessages()).careersPreview;
+
   return (
     <section
       id="careers"
@@ -35,18 +38,18 @@ export function CareersPreview({ jobs }: { jobs: Publication["jobs"] }) {
         <Image src="/images/portfolio/careers.webp" fill unoptimized alt="" />
         <div>
           <h2 id="careers-heading">
-            Build with <span className="script-accent">us</span>
+            {t.buildWith} <span className="script-accent">{t.us}</span>
           </h2>
-          <p>See how designers and engineers work together at Namexlab.</p>
+          <p>{t.seeHowDesignersAndEngineersWork}</p>
         </div>
         <Action href="/careers" kind="text">
-          Explore careers
+          {t.exploreCareers}
         </Action>
       </div>
       {jobs.length ? (
         <>
           <h3>
-            Open roles <span>({jobs.length})</span>
+            {t.openRoles} <span>({jobs.length})</span>
           </h3>
           <ul className="careers-roles">
             {jobs.map(({ slug, title, location, mode, contract }, index) => (
@@ -73,7 +76,7 @@ export function CareersPreview({ jobs }: { jobs: Publication["jobs"] }) {
           </ul>
         </>
       ) : (
-        <p className="careers-empty">There are no open roles right now.</p>
+        <p className="careers-empty">{t.thereAreNoOpenRolesRight}</p>
       )}
     </section>
   );

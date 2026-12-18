@@ -1,3 +1,4 @@
+import { getMessages } from "@/i18n/server";
 import { Team } from "@/components/editorial/team";
 import { PhotoHero } from "@/components/editorial/photo-hero";
 import type { Metadata } from "next";
@@ -5,7 +6,8 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { PageContent } from "@/components/page-content";
 import { Method } from "@/components/home";
-import { Action, CTA } from "@/components/ui";
+import { CTA } from "@/components/cta";
+import { Action } from "@/components/ui";
 import {
   PortfolioGrid,
   PortfolioItem,
@@ -17,14 +19,19 @@ import { portfolioImage } from "@/lib/portfolio-image";
 import { NameStudy } from "./name-study";
 import "./lab.css";
 
-export const metadata: Metadata = { title: "The Lab" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = (await getMessages()).theLabPage;
+  return { title: t.theLab };
+}
 
-function Origins() {
+async function Origins() {
+  const t = (await getMessages()).theLabPage;
+
   return (
     <section id="story" className="shell lab-origins">
       <h2>
-        Inside <span>The Studio</span> <br />
-        At{" "}
+        {t.inside} <span>{t.theStudio}</span> <br />
+        {t.at}{" "}
         <Image
           src={portfolioImage("solutions")}
           width={280}
@@ -34,29 +41,10 @@ function Origins() {
         />{" "}
         Namex<span className="script-accent lab-lower">lab</span>
       </h2>
-      <p>
-        At Namexlab, designers, developers and marketers work together from the
-        first sketch to launch. The same team builds the product, tests it with
-        users and helps it reach its audience.
-      </p>
+      <p>{t.atNamexlabDesignersDevelopersAndMarketers}</p>
     </section>
   );
 }
-
-const disciplines = [
-  [
-    "Strategy",
-    "We talk to users, map their workflow and decide which problem to solve first.",
-  ],
-  [
-    "Design",
-    "We turn that workflow into screens people can try before we write the code.",
-  ],
-  [
-    "Engineering",
-    "We connect the product to your systems and test what happens when things go wrong.",
-  ],
-];
 
 function Diagram({ index }: { index: number }) {
   return (
@@ -103,17 +91,22 @@ function Diagram({ index }: { index: number }) {
   );
 }
 
-function Expertise() {
+async function Expertise() {
+  const t = (await getMessages()).theLabPage;
+
+  const disciplines = [
+    [t.strategy, t.weTalkToUsersMapTheir],
+    [t.design, t.weTurnThatWorkflowIntoScreens],
+    [t.engineering, t.weConnectTheProductToYour],
+  ];
+
   return (
     <section id="expertise" className="shell lab-fields">
       <header>
         <h2>
-          Our <span className="script-accent">Expertise</span>
+          {t.our} <span className="script-accent">{t.expertise}</span>
         </h2>
-        <p>
-          We build web platforms, tools for day-to-day operations and Web3
-          products.
-        </p>
+        <p>{t.weBuildWebPlatformsToolsFor}</p>
       </header>
       <div className="lab-disciplines">
         {disciplines.map(([name, copy], i) => (
@@ -131,6 +124,8 @@ function Expertise() {
 }
 
 async function Research() {
+  const t = (await getMessages()).theLabPage;
+
   const { articles } = await getPublication();
   const featured = articles
     .filter(({ image }) => !["lab", "solutions", "careers"].includes(image))
@@ -140,22 +135,20 @@ async function Research() {
       <header>
         <div>
           <h2>
-            Research Through <span className="script-accent">Making</span>
+            {t.researchThrough}{" "}
+            <span className="script-accent">{t.making}</span>
           </h2>
-          <p>
-            We prototype the hardest part first, share it with the people who’ll
-            use it and write down what changed our minds.
-          </p>
+          <p>{t.wePrototypeTheHardestPartFirst}</p>
         </div>
         <Action href="/insights" kind="secondary">
-          Read the Lab notes
+          {t.readTheLabNotes}
         </Action>
       </header>
       <PortfolioGrid className="lab-articles">
         {featured.map((article) => (
           <PortfolioItem
             key={article.slug}
-            title="Read"
+            title={t.read}
             href={articleHref(article)}
           >
             <div className="portfolio-cover">
@@ -182,50 +175,50 @@ async function Research() {
   );
 }
 
-function Culture() {
+async function Culture() {
+  const t = (await getMessages()).theLabPage;
+
   return (
     <section id="culture" className="shell lab-culture">
       <div className="lab-team">
         <Image
           src={portfolioImage("careers")}
-          alt="Designers reviewing printed studies together"
+          alt={t.designersReviewingPrintedStudiesTogether}
           fill
           unoptimized
         />
       </div>
       <div>
         <h2>
-          Working In <br />
-          The <span className="script-accent lab-lower">lab</span>
+          {t.workingIn} <br />
+          {t.the} <span className="script-accent lab-lower">lab</span>
         </h2>
         <ul>
           <li>
-            <strong>Question the brief.</strong> Anyone on the team can
-            challenge an assumption or point out a tradeoff.
+            <strong>{t.questionTheBrief}</strong>{" "}
+            {t.anyoneOnTheTeamCanChallenge}
           </li>
           <li>
-            <strong>Write it down.</strong> We explain decisions in language the
-            people affected by them can understand.
+            <strong>{t.writeItDown}</strong> {t.weExplainDecisionsInLanguageThe}
           </li>
           <li>
-            <strong>Design for access.</strong> Accessibility is part of the
-            work from the first prototype.
+            <strong>{t.designForAccess}</strong>{" "}
+            {t.accessibilityIsPartOfTheWork}
           </li>
         </ul>
-        <Action href="/careers">Explore careers</Action>
+        <Action href="/careers">{t.exploreCareers}</Action>
       </div>
     </section>
   );
 }
 
-export default function LabPage() {
+export default async function LabPage() {
+  const t = (await getMessages()).theLabPage;
+
   return (
     <PageContent>
-      <PhotoHero title="The lab" art="lab" next="story">
-        <p>
-          Our strategists, designers and engineers build digital products
-          together.
-        </p>
+      <PhotoHero title={t.theLab2} art="lab" next="story">
+        <p>{t.ourStrategistsDesignersAndEngineersBuild}</p>
       </PhotoHero>
       <Origins />
       <NameStudy />

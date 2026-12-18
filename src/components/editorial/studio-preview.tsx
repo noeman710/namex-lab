@@ -1,4 +1,5 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { play } from "../sound";
 import Image from "next/image";
@@ -9,25 +10,27 @@ import { ColorLayers } from "../transitions/color-layers";
 import { Action } from "../ui";
 import "./studio-preview.css";
 
-const prints = [
-  {
-    image: "careers",
-    caption: "From the first sketch",
-    alt: "Two designers reviewing prints at a sunlit desk",
-  },
-  {
-    image: "solutions",
-    caption: "Testing the pieces",
-    alt: "An arrangement of translucent blue geometric forms",
-  },
-  {
-    image: "lab",
-    caption: "Ready for launch",
-    alt: "A figure climbing a sweeping steel staircase",
-  },
-];
-
 export function StudioPreview() {
+  const t = useMessages().studioPreview;
+
+  const prints = [
+    {
+      image: "careers",
+      caption: t.fromTheFirstSketch,
+      alt: t.twoDesignersReviewingPrintsAtA,
+    },
+    {
+      image: "solutions",
+      caption: t.testingThePieces,
+      alt: t.anArrangementOfTranslucentBlueGeometric,
+    },
+    {
+      image: "lab",
+      caption: t.readyForLaunch,
+      alt: t.aFigureClimbingASweepingSteel,
+    },
+  ];
+
   const [current, setCurrent] = useState(0);
   const gesture = useRef<{ id: number; x: number; y: number } | null>(null);
 
@@ -54,20 +57,17 @@ export function StudioPreview() {
     >
       <div className="studio-intro">
         <h2 id="studio-intro">
-          <span className="script-accent">Hello there,</span> we’re Namexlab
+          <span className="script-accent">{t.helloThere}</span> {t.wereNamexlab}
         </h2>
-        <p>
-          Our designers and engineers work with your team from the first sketch
-          to launch.
-        </p>
+        <p>{t.ourDesignersAndEngineersWorkWith}</p>
         <Action href="/the-lab" kind="text">
-          Meet the lab
+          {t.meetTheLab}
         </Action>
       </div>
       <div
         className="studio-gallery"
         role="group"
-        aria-label="Studio illustrations"
+        aria-label={t.studioIllustrations}
       >
         <div
           className="studio-prints"
@@ -110,7 +110,7 @@ export function StudioPreview() {
           <button
             type="button"
             onClick={() => turn(-1)}
-            aria-label="Previous illustration"
+            aria-label={t.previousIllustration}
           >
             <ColorLayers />
             <ArrowLeft size={19} aria-hidden />
@@ -123,7 +123,7 @@ export function StudioPreview() {
           <button
             type="button"
             onClick={() => turn(1)}
-            aria-label="Next illustration"
+            aria-label={t.nextIllustration}
           >
             <ColorLayers />
             <ArrowRight size={19} aria-hidden />

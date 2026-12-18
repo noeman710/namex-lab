@@ -1,8 +1,9 @@
-export const navigation = [
-  { href: "/work", label: "Work" },
-  { href: "/the-lab", label: "The Lab" },
-  { href: "/insights", label: "Insights" },
-  { href: "/careers", label: "Careers" },
+import type { Messages } from "@/i18n/shared";
+export const navigation = (labels: Messages["links"]) => [
+  { href: "/work", label: labels.work },
+  { href: "/the-lab", label: labels.theLab },
+  { href: "/insights", label: labels.insights },
+  { href: "/careers", label: labels.careers },
 ];
 
 export const email = "contact@namexlab.com";
@@ -101,8 +102,8 @@ export const hiring = [
   ],
 ] as const;
 
-export const policies = [
-  { href: "/privacy", label: "Privacy policy" },
-  { href: "/terms", label: "Terms of service" },
-  { href: "/cookies", label: "Cookies" },
+export const policies = (labels: Messages["links"]) => [
+  { href: "/privacy", label: labels.privacyPolicy },
+  { href: "/terms", label: labels.termsOfService },
+  { href: "/cookies", label: labels.cookies },
 ];

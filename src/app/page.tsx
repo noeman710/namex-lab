@@ -1,3 +1,4 @@
+import { getMessages, getStudio } from "@/i18n/server";
 import { Team } from "@/components/editorial/team";
 import { SupportingServices } from "@/components/editorial/supporting-services";
 import { StudioPreview } from "@/components/editorial/studio-preview";
@@ -14,13 +15,16 @@ import { Accordion } from "@/components/accordion";
 import { WorkingWithUs } from "@/components/editorial/working-with-us";
 import { PortfolioTitle } from "@/components/editorial/portfolio-title";
 import { Partners } from "@/components/editorial/partners";
-import { CTA, Section } from "@/components/ui";
+import { CTA } from "@/components/cta";
+import { Section } from "@/components/ui";
 import { getPublication } from "@/data/publication";
 import { CareersPreview } from "@/components/editorial/careers-preview";
-import { questions } from "@/content/studio";
 
 export default async function Home() {
+  const t = (await getMessages()).page;
+
   const { jobs, projects, featuredServices } = await getPublication();
+  const { questions } = await getStudio();
   return (
     <PageContent className="portfolio">
       <HomeScroll />
@@ -36,10 +40,10 @@ export default async function Home() {
       <Team />
       <Latest />
       <CareersPreview jobs={jobs} />
-      <Section id="faq" title="Frequently asked" className="editorial-split">
+      <Section id="faq" title={t.frequentlyAsked} className="editorial-split">
         <Accordion items={questions} />
       </Section>
-      <CTA title="Let’s talk" />
+      <CTA title={t.letsTalk} />
     </PageContent>
   );
 }

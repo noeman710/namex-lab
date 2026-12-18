@@ -1,3 +1,4 @@
+import { getMessages } from "@/i18n/server";
 import Image from "next/image";
 import { ArrowDown } from "lucide-react";
 import type { ReactNode } from "react";
@@ -14,7 +15,15 @@ type Props = {
   children: ReactNode;
 };
 
-export function PhotoHero({ id = "intro", title, art, next, children }: Props) {
+export async function PhotoHero({
+  id = "intro",
+  title,
+  art,
+  next,
+  children,
+}: Props) {
+  const t = (await getMessages()).photoHero;
+
   const last = title.lastIndexOf(" ") + 1;
   const accent = title.slice(last);
   const script = last > 0 && !/[A-Z].*[A-Z]|\d/.test(accent);
@@ -52,7 +61,7 @@ export function PhotoHero({ id = "intro", title, art, next, children }: Props) {
       <a
         className="photo-hero-next"
         href={`#${next}`}
-        aria-label="Next section"
+        aria-label={t.nextSection}
       >
         <ColorLayers />
         <ArrowDown aria-hidden />

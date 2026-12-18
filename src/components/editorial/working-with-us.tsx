@@ -1,17 +1,9 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { observeScroll } from "@/lib/observe-scroll";
 import { Fragment, useLayoutEffect, useRef, type CSSProperties } from "react";
 import "./working-with-us.css";
-
-const title = "Working with us".split(" ");
-const copy =
-  "We agree on the first release together. You can try each update on a staging site and give feedback before launch.".split(
-    " ",
-  );
-// Overlap adjacent words so a wheel step still shows the intermediate colors.
-const overlap = 5;
-const steps = title.length + copy.length - 1 + overlap;
 
 function words(text: string[], offset: number) {
   return text.map((word, i) => (
@@ -23,6 +15,14 @@ function words(text: string[], offset: number) {
 }
 
 export function WorkingWithUs() {
+  const t = useMessages().workingWithUs;
+
+  const title = t.workingWithUs.split(" ");
+  const copy = t.weAgreeOnTheFirstRelease.split(" ");
+  // Overlap adjacent words so a wheel step still shows the intermediate colors.
+  const overlap = 5;
+  const steps = title.length + copy.length - 1 + overlap;
+
   const ref = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     const track = ref.current!;
@@ -63,7 +63,7 @@ export function WorkingWithUs() {
       cancelAnimationFrame(frame);
       stopScroll?.();
     };
-  }, []);
+  }, [steps]);
   return (
     <section
       id="working"

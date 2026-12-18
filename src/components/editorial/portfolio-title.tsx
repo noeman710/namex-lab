@@ -1,4 +1,5 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { portfolioImage } from "@/lib/portfolio-image";
 import { play } from "@/components/sound";
@@ -15,6 +16,8 @@ import Link from "@/components/transitions/transition-link";
 import "./hero-intro.css";
 
 function HeroWordmark() {
+  const t = useMessages().portfolioTitle;
+
   const ref = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -119,7 +122,7 @@ function HeroWordmark() {
 
   return (
     <h1 ref={ref} data-title aria-label="Namex-lab">
-      <Link href="/work" aria-label="Namex-lab — Explore our work">
+      <Link href="/work" aria-label={t.namexLabExploreOurWork}>
         <span className="hero-name">Namex-</span>
         <span className="script-accent">lab</span>
         <span className="wordmark-baseline" aria-hidden="true" />
@@ -138,6 +141,8 @@ function subscribeTrail(update: () => void) {
 }
 
 export function PortfolioTitle({ covers }: { covers: string[] }) {
+  const t = useMessages().portfolioTitle;
+
   const showCards = useSyncExternalStore(
     subscribeTrail,
     () => matchMedia(trailQuery).matches,
@@ -259,9 +264,9 @@ export function PortfolioTitle({ covers }: { covers: string[] }) {
       <HeroWordmark />
       <canvas className="portfolio-ripple" aria-hidden="true" />
       <p>
-        <span>We design and build digital products</span>{" "}
-        <span>that make complex tasks feel simple</span>{" "}
-        <span>for the people who use them.</span>
+        <span>{t.weDesignAndBuildDigitalProducts}</span>{" "}
+        <span>{t.thatMakeComplexTasksFeelSimple}</span>{" "}
+        <span>{t.forThePeopleWhoUseThem}</span>
       </p>
       {showCards && (
         <div className="portfolio-trail" aria-hidden="true">

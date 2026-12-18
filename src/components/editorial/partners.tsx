@@ -1,4 +1,5 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Shuffle } from "lucide-react";
@@ -16,6 +17,8 @@ function subscribeToWidth(update: () => void) {
 }
 
 export function Partners() {
+  const t = useMessages().partners;
+
   const [brands, setBrands] =
     useState<readonly (typeof partners)[number][]>(partners);
   const grid = useRef<HTMLUListElement>(null);
@@ -110,7 +113,7 @@ export function Partners() {
       aria-labelledby="partners-title"
     >
       <h2 className="partners-heading" id="partners-title">
-        Brands Featured By{" "}
+        {t.brandsFeaturedBy}{" "}
         <TextAnchor href="#intro">
           Namex<span className="script-accent">lab</span>
         </TextAnchor>
@@ -119,12 +122,12 @@ export function Partners() {
         <button
           type="button"
           className="partner-shuffle"
-          aria-label="Shuffle brands"
+          aria-label={t.shuffleBrands}
           onClick={shuffle}
         >
           <ColorLayers />
           <Shuffle aria-hidden="true" />
-          Shuffle
+          {t.shuffle}
         </button>
         {compact ? (
           rows.map((row, i) => (

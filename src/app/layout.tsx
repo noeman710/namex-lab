@@ -1,3 +1,5 @@
+import { LanguageProvider } from "@/i18n/client";
+import { getMessages, getLocale, getClientMessages } from "@/i18n/server";
 import { CookieNotice } from "@/components/cookie-notice";
 import { getPublication } from "@/data/publication";
 import type { Metadata } from "next";
@@ -21,23 +23,27 @@ import "@/styles/collections.css";
 import "@/styles/directory.css";
 import "@/styles/color-motion.css";
 
-export const metadata: Metadata = {
-  title: {
-    default: "Namexlab | Digital Product Laboratory",
-    template: "%s | Namexlab",
-  },
-  description:
-    "An independent digital product laboratory for SaaS, custom digital solutions and Blockchain & Web3.",
-  robots:
-    process.env.NAMEXLAB_ALLOW_INDEXING === "true"
-      ? undefined
-      : { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = (await getMessages()).layout;
+  return {
+    title: {
+      default: t.namexlabDigitalProductLaboratory,
+      template: "%s | Namexlab",
+    },
+    description: t.anIndependentDigitalProductLaboratoryFor,
+    robots:
+      process.env.NAMEXLAB_ALLOW_INDEXING === "true"
+        ? undefined
+        : { index: false, follow: false },
+  };
+}
 
 export default async function Layout({ children }: { children: ReactNode }) {
+  const t = (await getMessages()).layout;
+
   const { featuredServices, projects } = await getPublication();
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={await getLocale()} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -82,26 +88,31 @@ export default async function Layout({ children }: { children: ReactNode }) {
         />
       </head>
       <body id="top">
-        <PhotoInks />
-        <RefreshLoader />
-        <div className="site-shell" id="site-shell">
-          <RouteNavigation>
-            <a href="#main" className="skip">
-              Skip to content
-            </a>
-            <Header
-              workImage={projects[0].image}
-              services={featuredServices.map(({ slug, name }) => ({
-                slug,
-                name,
-              }))}
-            />
-            <CookieNotice />
-            <main id="main" tabIndex={-1}>
-              {children}
-            </main>
-          </RouteNavigation>
-        </div>
+        <LanguageProvider
+          locale={await getLocale()}
+          messages={await getClientMessages()}
+        >
+          <PhotoInks />
+          <RefreshLoader />
+          <div className="site-shell" id="site-shell">
+            <RouteNavigation>
+              <a href="#main" className="skip">
+                {t.skipToContent}
+              </a>
+              <Header
+                workImage={projects[0].image}
+                services={featuredServices.map(({ slug, name }) => ({
+                  slug,
+                  name,
+                }))}
+              />
+              <CookieNotice />
+              <main id="main" tabIndex={-1}>
+                {children}
+              </main>
+            </RouteNavigation>
+          </div>
+        </LanguageProvider>
       </body>
     </html>
   );

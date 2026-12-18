@@ -1,9 +1,13 @@
+import { getLocale, getMessages } from "@/i18n/server";
 import { ColorLayers } from "@/components/transitions/color-layers";
 import "./team.css";
 
 import { team } from "@/content/team";
 
-export function Team() {
+export async function Team() {
+  const locale = await getLocale();
+  const t = (await getMessages()).team;
+
   return (
     <section
       id="team"
@@ -11,14 +15,14 @@ export function Team() {
       aria-labelledby="team-heading"
     >
       <h2 id="team-heading">
-        Meet The <span className="script-accent">Team</span>
+        {t.meetThe} <span className="script-accent">{t.team}</span>
       </h2>
       <ul>
         {team.map(([name, role]) => (
           <li key={name} className="sweep-card">
             <ColorLayers />
             <strong>{name}</strong>
-            <span className="lab-role">{role}</span>
+            <span className="lab-role">{role[locale]}</span>
           </li>
         ))}
       </ul>

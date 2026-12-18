@@ -1,4 +1,5 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { play } from "../sound";
 import { primaryServiceCount } from "@/content/service-slots";
@@ -25,6 +26,8 @@ function ease(n: number) {
 }
 
 export function SupportingServices({ services }: { services: ServiceCard[] }) {
+  const t = useMessages().supportingServices;
+
   const choices = services.slice(primaryServiceCount);
   const [index, setIndex] = useState(0);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -172,10 +175,10 @@ export function SupportingServices({ services }: { services: ServiceCard[] }) {
       >
         <div className="exhibit-content shell">
           <h2 id="supporting-title">
-            Supporting <span className="script-accent">services</span>
+            {t.supporting} <span className="script-accent">{t.services}</span>
           </h2>
           <Tabs.List
-            aria-label="Supporting services"
+            aria-label={t.supportingServices}
             className="exhibit-choices"
           >
             {choices.map(({ slug, name }, i) => (
@@ -196,7 +199,7 @@ export function SupportingServices({ services }: { services: ServiceCard[] }) {
               >
                 <p>{service.summary}</p>
                 <Action href={`/solutions/${service.slug}`}>
-                  Explore {service.name}
+                  {t.explore} {service.name}
                 </Action>
               </Tabs.Content>
             ))}

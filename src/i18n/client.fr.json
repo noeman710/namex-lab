@@ -1,0 +1,313 @@
+{
+  "careersCultureBoard": {
+    "lifeAt": "La vie chez",
+    "designersAndEngineersShareRoughPrototypes": "Designers et ingénieurs partagent leurs premières ébauches. On teste les prototypes des autres, on discute des choix et on conçoit la suite ensemble.",
+    "exploreRoles": "Voir les postes",
+    "pullToPeel": "Tirer pour décoller",
+    "pullAcrossTheStickerToPeel": "Faites glisser l’autocollant pour le décoller, puis relâchez-le pour le placer. Au clavier, utilisez les flèches pour le déplacer, Entrée pour le faire pivoter et Échap pour annuler.",
+    "enableSiteSounds": "Activer le son",
+    "muteSiteSounds": "Couper le son",
+    "resetStickers": "Replacer les autocollants",
+    "stickers": {
+      "Smiley": "Autocollant sourire",
+      "Code window": "Autocollant fenêtre de code",
+      "Pencil": "Autocollant crayon",
+      "Flower": "Autocollant fleur"
+    }
+  },
+  "sitemapSiteDirectory": {
+    "directory": "Répertoire",
+    "searchSiteMap": "Rechercher dans le plan du site",
+    "searchPagesAndProjects": "Rechercher une page ou un projet",
+    "clearSearch": "Effacer la recherche",
+    "collapseAll": "Tout replier",
+    "expandAll": "Tout déplier",
+    "namexlabSiteMap": "Plan du site Namexlab",
+    "noMatchingPages": "Pas de pages correspondantes",
+    "showAllPages": "Afficher toutes les pages",
+    "page": "page",
+    "pages": "pages"
+  },
+  "theLabNameStudy": {
+    "identity": "Identité",
+    "whatsTheIdeaAndWhoIs": "Quelle est l’idée, et pour qui est-ce ?",
+    "potential": "Potentiel",
+    "whatCouldItBecomeWeTest": "Jusqu’où peut aller cette idée ? Nous testons plusieurs pistes.",
+    "experimentation": "Expérimentation",
+    "weDesignBuildAndTestA": "Nous concevons, développons et testons une première version fonctionnelle.",
+    "whatTheNameMeans": "Le sens de notre nom"
+  },
+  "workDetailFeatureDeck": {
+    "insideThe": "Découvrir le",
+    "product": "produit",
+    "productFeatures": "Caractéristiques du produit"
+  },
+  "catalogs": {
+    "all": "Tout",
+    "searchInsights": "Rechercher des articles",
+    "searchArticles": "Rechercher un article",
+    "categories": "Catégories",
+    "noArticlesMatchYourSearch": "Aucun article ne correspond à votre recherche.",
+    "clearSearchAndFilters": "Effacer la recherche et les filtres",
+    "departments": "Équipes",
+    "workingModes": "Modes de travail",
+    "noRolesMatchTheseFilters": "Aucun poste ne correspond à ces filtres.",
+    "thereAreNoOpenRolesRight": "Aucun poste à pourvoir pour le moment.",
+    "clearFilters": "Effacer les filtres",
+    "role": "poste",
+    "roles": "postes",
+    "article": "article",
+    "articles": "articles"
+  },
+  "cookieNotice": {
+    "cookiesAmpStorage": "Cookies et stockage",
+    "weUseBrowserStorageToRemember": "Nous mémorisons votre langue, vos réglages audio, l’intro et votre position dans les projets. Aucun cookie publicitaire ou de mesure d’audience.",
+    "learnMore": "En savoir plus",
+    "gotIt": "Compris"
+  },
+  "campanile": {
+    "read": "Lire",
+    "insights": "Articles",
+    "scrollOrDragVerticallyOrUse": "Faites défiler ou faites glisser verticalement, ou utilisez les touches haut et bas. Appuyez sur Entrée pour lire."
+  },
+  "methodPanels": {
+    "howWe": "Notre",
+    "build": "méthode",
+    "howWeBuild": "Notre méthode",
+    "backToStart": "Recommencer",
+    "nextStep": "Étape suivante"
+  },
+  "objectives": {
+    "whatDoYouWantTo": "Que souhaitez-vous",
+    "build": "créer ?"
+  },
+  "partners": {
+    "brandsFeaturedBy": "Marques à la une chez",
+    "shuffleBrands": "Mélanger les marques",
+    "shuffle": "Mélanger"
+  },
+  "portfolioTitle": {
+    "namexLabExploreOurWork": "Namex-lab — Découvrir nos projets",
+    "weDesignAndBuildDigitalProducts": "Nous créons des produits numériques",
+    "thatMakeComplexTasksFeelSimple": "qui simplifient les tâches complexes",
+    "forThePeopleWhoUseThem": "au quotidien."
+  },
+  "serviceRegister": {
+    "all": "Toutes les",
+    "solutions": "solutions"
+  },
+  "serviceScore": {
+    "core": "Solutions",
+    "solutions": "clés",
+    "allSolutions": "Toutes les solutions",
+    "exploreSolution": "Découvrir la solution",
+    "nextSolution": "Solution suivante"
+  },
+  "solutionRing": {
+    "core": "Solutions",
+    "solutions": "clés",
+    "allSolutions": "Toutes les solutions",
+    "explore": "Découvrir",
+    "previousSolution": "Solution précédente",
+    "chooseASolution": "Choisir une solution",
+    "nextSolution": "Solution suivante"
+  },
+  "studioPreview": {
+    "fromTheFirstSketch": "Du premier croquis",
+    "twoDesignersReviewingPrintsAtA": "Deux designers revoient des impressions sur un bureau ensoleillé",
+    "testingThePieces": "Essai des pièces",
+    "anArrangementOfTranslucentBlueGeometric": "Un arrangement de formes géométriques bleu translucide",
+    "readyForLaunch": "Prêt au lancement",
+    "aFigureClimbingASweepingSteel": "Une figure montant un escalier en acier balayant",
+    "helloThere": "Bonjour,",
+    "wereNamexlab": "nous sommes Namexlab",
+    "ourDesignersAndEngineersWorkWith": "Nos concepteurs et ingénieurs travaillent avec votre équipe depuis le premier croquis jusqu’au lancement.",
+    "meetTheLab": "Découvrir le lab",
+    "studioIllustrations": "Illustrations de studio",
+    "previousIllustration": "Illustration précédente",
+    "nextIllustration": "Illustration suivante"
+  },
+  "supportingServices": {
+    "supporting": "Services",
+    "services": "complémentaires",
+    "supportingServices": "Services complémentaires",
+    "explore": "Découvrir"
+  },
+  "useCases": {
+    "whereThis": "Exemples",
+    "workFits": "concrets",
+    "exampleWorkflow": "Exemple de flux de travail"
+  },
+  "workingWithUs": {
+    "workingWithUs": "Travailler ensemble",
+    "weAgreeOnTheFirstRelease": "Nous définissons ensemble la première version. Vous pouvez tester chaque évolution sur un site de préproduction et partager vos retours avant le lancement."
+  },
+  "formsApplication": {
+    "contactDetails": "Coordonnées",
+    "yourWork": "Votre travail",
+    "yourAnswer": "Votre réponse",
+    "weCouldntSubmitYourApplicationPlease": "Impossible d’envoyer votre candidature. Veuillez réessayer.",
+    "step": "Étape",
+    "of": "sur",
+    "name": "Nom",
+    "email": "E-mail",
+    "cV": "CV",
+    "portfolioURLOptional": "Lien vers votre portfolio (facultatif)",
+    "back": "Retour",
+    "continue": "Continuer",
+    "submitting": "Envoi…",
+    "submitApplication": "Envoyer ma candidature",
+    "cvHint": "Ajoutez un fichier PDF, DOC ou DOCX de {size} Mo maximum.",
+    "cvInvalid": "Choisissez un fichier PDF, DOC ou DOCX non vide de {size} Mo maximum."
+  },
+  "formsField": {
+    "forDetailsOnHowWeUse": "Pour plus de détails sur la façon dont nous utilisons vos informations,",
+    "readOurPrivacyPolicy": "lire notre politique de confidentialité"
+  },
+  "formsInquiry": {
+    "projectObjective": "Objectif du projet",
+    "projectStage": "Étape du projet",
+    "projectDescription": "Description du projet",
+    "budgetAndTimeline": "Budget et calendrier",
+    "contactInformation": "Coordonnées",
+    "reviewAndSubmit": "Vérifier et envoyer",
+    "objective": "Objectif",
+    "stage": "Étape",
+    "description": "Description",
+    "budget": "Budget",
+    "timeline": "Calendrier",
+    "name": "Nom",
+    "email": "E-mail",
+    "weCouldntSubmitYourInquiryPlease": "Impossible d’envoyer votre demande. Veuillez réessayer.",
+    "step": "Étape",
+    "of": "sur",
+    "whatAreYouTryingToDo": "Quel est votre objectif ?",
+    "whereAreYouNow": "Où en êtes-vous ?",
+    "chooseAnObjective": "Choisir un objectif",
+    "chooseAStage": "Choisir une étape",
+    "tellUsAboutTheProblem": "Parlez-nous du problème.",
+    "whatsHappeningTodayAndWhatWould": "Qu’est-ce qui se passe aujourd’hui, et que voulez-vous changer ?",
+    "budgetRangeOptional": "Budget estimé (facultative)",
+    "amountAndCurrencyIfKnown": "Montant et devise, s’ils sont connus",
+    "preferredTimelineOptional": "Calendrier privilégié (facultatif)",
+    "aDateOrTimeFrameIf": "Une date ou un délai, s’il est connu",
+    "notSpecified": "Non spécifié",
+    "edit": "Modifier",
+    "back": "Retour",
+    "submitting": "Envoi…",
+    "submitInquiry": "Envoyer la demande",
+    "backToReview": "Retour au récapitulatif",
+    "continue": "Continuer"
+  },
+  "navigation": {
+    "home": "Accueil",
+    "soundEffects": "Effets sonores",
+    "muteSound": "Couper le son",
+    "enableSound": "Activer le son",
+    "solutions": "Solutions",
+    "ourWork": "Nos projets",
+    "contact": "Contact",
+    "namexlabHome": "Accueil Namexlab",
+    "portfolio": "Portfolio",
+    "work": "Projets",
+    "about": "Le lab",
+    "openMenu": "Ouvrir le menu",
+    "siteMenu": "Menu du site",
+    "closeMenu": "Fermer le menu",
+    "mainNavigation": "Navigation principale",
+    "services": "Services",
+    "startAProject": "Parler du projet"
+  },
+  "refreshLoader": {
+    "loadingPage": "Chargement"
+  },
+  "sectionProgress": {
+    "introduction": "Présentation",
+    "theLab": "Le lab",
+    "objectives": "Objectifs",
+    "workingWithUs": "Travailler ensemble",
+    "startAProject": "Parler du projet",
+    "footer": "Pied de page",
+    "sectionProgress": "Progression dans la section"
+  },
+  "share": {
+    "linkCopied": "Lien copié.",
+    "copyTheAddressFromYourBrowser": "Copiez l’adresse de votre navigateur pour partager cet article.",
+    "copyArticleLink": "Copier le lien article"
+  },
+  "soundMixer": {
+    "hover": "Survol",
+    "click": "Clic",
+    "transitions": "Transitions",
+    "soundMix": "Mixage audio",
+    "mix": "Mix",
+    "sound": "Son",
+    "closeSoundMix": "Fermer le mixage",
+    "soundOn": "Son activé",
+    "soundOff": "Son coupé",
+    "resetMix": "Réinitialiser",
+    "preview": "Écouter",
+    "presets": {
+      "Dew": "Rosée",
+      "Crystal": "Cristal",
+      "Magnet": "Aimant",
+      "Wood": "Bois",
+      "Silk": "Soie",
+      "Orbit": "Orbite"
+    },
+    "channelVolume": "Volume · {channel}"
+  },
+  "transitionsRouteNavigation": {
+    "home": "Accueil",
+    "work": "Projets",
+    "contact": "Contact",
+    "projectInquiry": "Demande de projet",
+    "inquiryConfirmation": "Confirmation de la demande",
+    "applicationConfirmation": "Confirmation de candidature"
+  },
+  "workProjectClose": {
+    "eSCCloseProject": "Échap · Fermer le projet",
+    "esc": "Échap"
+  },
+  "workProjectIndex": {
+    "ourWork": "Nos projets"
+  },
+  "links": {
+    "work": "Projets",
+    "insights": "Articles",
+    "theLab": "Le lab",
+    "careers": "Carrières",
+    "termsOfService": "Conditions d’utilisation",
+    "privacyPolicy": "Politique de confidentialité",
+    "cookies": "Cookies"
+  },
+  "choices": {
+    "Launch a new product": "Lancer un nouveau produit",
+    "Modernize my business": "Moderniser mon activité",
+    "Improve existing software": "Améliorer un logiciel",
+    "Build a Web3 product": "Créer un produit Web3",
+    "Help me find a starting point": "Trouver par où commencer",
+    "Something else": "Autre",
+    "Early idea": "Première idée",
+    "Research or prototype": "Recherche ou prototype",
+    "Existing product": "Produit existant",
+    "Planning a launch": "Préparation du lancement",
+    "Still figuring it out": "À définir"
+  },
+  "validation": {
+    "Enter a name.": "Saisissez votre nom.",
+    "Enter a valid email address.": "Saisissez une adresse e-mail valide.",
+    "Choose a project objective.": "Choisissez un objectif.",
+    "Choose a project stage.": "Choisissez une étape.",
+    "Describe the project in at least 12 characters.": "Décrivez votre projet en 12 caractères minimum.",
+    "Enter a full http or https URL.": "Indiquez une URL complète en http ou https.",
+    "Enter at least 12 characters.": "Saisissez au moins 12 caractères.",
+    "Select a CV.": "Sélectionnez un CV."
+  },
+  "language": "Langue",
+  "formExamples": {
+    "name": "Alex Morgan",
+    "email": "alex@example.com",
+    "portfolio": "https://example.com/projets"
+  }
+}

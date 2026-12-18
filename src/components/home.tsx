@@ -1,3 +1,4 @@
+import { getMessages, getStudio } from "@/i18n/server";
 import type { CSSProperties } from "react";
 import { portfolioImage } from "@/lib/portfolio-image";
 import { ColorLayers } from "@/components/transitions/color-layers";
@@ -10,17 +11,18 @@ import { ArrowUpRight } from "lucide-react";
 import { getPublication } from "@/data/publication";
 import type { ServiceCard } from "@/data/contracts";
 import { articleHref } from "@/data/article-route";
-import { method } from "@/content/studio";
 import { ServiceScore } from "./editorial/service-score";
 import { MethodPanels } from "./editorial/method-panels";
 import "./editorial/project-showcase.css";
 
 export async function PortfolioWork() {
+  const t = (await getMessages()).home;
+
   const { projects } = await getPublication();
   return (
     <section id="selected-work" className="portfolio-work shell">
       <h2>
-        Selected <span className="script-accent">work</span>
+        {t.selected} <span className="script-accent">{t.work}</span>
       </h2>
       <PortfolioGrid>
         {projects.map((project) => (
@@ -51,22 +53,30 @@ export async function PortfolioWork() {
         ))}
         <Link className="portfolio-all" href="/work">
           <ColorLayers />
-          See all work
+          {t.seeAllWork}
         </Link>
       </PortfolioGrid>
     </section>
   );
 }
 
-export function PrimarySolutions({ services }: { services: ServiceCard[] }) {
+export async function PrimarySolutions({
+  services,
+}: {
+  services: ServiceCard[];
+}) {
+  const t = (await getMessages()).home;
+
   return (
-    <section id="core" className="solution-band" aria-label="Core solutions">
+    <section id="core" className="solution-band" aria-label={t.coreSolutions}>
       <ServiceScore services={services} />
     </section>
   );
 }
 
 export async function SelectedWork({ exclude }: { exclude?: string } = {}) {
+  const t = (await getMessages()).home;
+
   const { projects } = await getPublication();
   const featured = projects
     .filter((project) => project.slug !== exclude)
@@ -79,16 +89,16 @@ export async function SelectedWork({ exclude }: { exclude?: string } = {}) {
     >
       <header>
         <h2 className="section-title">
-          {exclude ? "More" : "Selected"}{" "}
-          <span className="script-accent">work</span>
+          {exclude ? t.more : t.selected}{" "}
+          <span className="script-accent">{t.work}</span>
         </h2>
         <Action href="/work" kind="secondary">
-          View all work
+          {t.viewAllWork}
         </Action>
       </header>
       <div
         role="group"
-        aria-label="Selected project gallery"
+        aria-label={t.selectedProjectGallery}
         style={{ "--projects": featured.length } as CSSProperties}
       >
         <PortfolioGrid className="project-strip">
@@ -120,7 +130,8 @@ export async function SelectedWork({ exclude }: { exclude?: string } = {}) {
   );
 }
 
-export function Method() {
+export async function Method() {
+  const { method } = await getStudio();
   return (
     <section id="method" className="method-scroll">
       <MethodPanels items={method} />
@@ -129,14 +140,16 @@ export function Method() {
 }
 
 export async function Latest({ archive = false }: { archive?: boolean }) {
+  const t = (await getMessages()).home;
+
   const { articles } = await getPublication();
   return (
     <section
       id={archive ? "featured" : "latest"}
       className="campanile-section"
       style={{ "--steps": Math.min(6, articles.length) - 1 } as CSSProperties}
-      data-section-name={archive ? "Featured insights" : "Latest insights"}
-      aria-label="Recommended articles"
+      data-section-name={archive ? t.featuredInsights : t.latestInsights}
+      aria-label={t.recommendedArticles}
     >
       <Campanile
         stories={articles.slice(0, 6).map((article) => ({

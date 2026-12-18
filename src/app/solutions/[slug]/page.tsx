@@ -1,3 +1,4 @@
+import { getMessages } from "@/i18n/server";
 import { PhotoHero } from "@/components/editorial/photo-hero";
 import { getPublication, staticSlugs } from "@/data/publication";
 import type { Metadata } from "next";
@@ -12,7 +13,8 @@ import { ColorLayers } from "@/components/transitions/color-layers";
 import { portfolioImage, serviceArt } from "@/lib/portfolio-image";
 import { Thread, Mark, Handoff } from "./service-art";
 import "./service.css";
-import { Action, CTA } from "@/components/ui";
+import { CTA } from "@/components/cta";
+import { Action } from "@/components/ui";
 import { objectives } from "@/content/objectives";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -25,6 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ServicePage({ params }: Props) {
+  const t = (await getMessages()).solutionsDetailPage;
+
   const { slug } = await params;
   const { services, projects, serviceNames } = await getPublication();
   const service = services.find((item) => item.slug === slug);
@@ -44,16 +48,16 @@ export default async function ServicePage({ params }: Props) {
         next="challenge"
       >
         <p>{service.positioning}</p>
-        <Action href={contact}>Discuss a project</Action>
+        <Action href={contact}>{t.discussAProject}</Action>
       </PhotoHero>
       <section id="challenge" className="shell service-brief">
         <Thread />
-        <h2>The challenge</h2>
+        <h2>{t.theChallenge}</h2>
         <p>{service.challenge}</p>
       </section>
       <section id="capabilities" className="shell service-block">
         <h2 className="section-title">
-          What We Can <span className="script-accent">Build</span>
+          {t.whatWeCan} <span className="script-accent">{t.build}</span>
         </h2>
         <ul className="capability-grid">
           {service.capabilities.map((item, index) => (
@@ -69,7 +73,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
       <section id="use-cases" className="shell service-block service-cases">
         <h2 className="section-title">
-          Practical <span className="script-accent">Use Cases</span>
+          {t.practical} <span className="script-accent">{t.useCases}</span>
         </h2>
         <ul>
           {service.cases.map((item, index) => (
@@ -86,7 +90,7 @@ export default async function ServicePage({ params }: Props) {
       {project && (
         <section id="related" className="shell service-block service-study">
           <h2 className="section-title">
-            Related <span className="script-accent">Work</span>
+            {t.related} <span className="script-accent">{t.work}</span>
           </h2>
           <Link href={"/work/" + project.slug}>
             <div className="service-cover">
@@ -106,7 +110,7 @@ export default async function ServicePage({ params }: Props) {
               <p>{project.summary}</p>
               <span className="service-open sweep-title">
                 <ColorLayers />
-                View Project <ArrowUpRight aria-hidden size={20} />
+                {t.viewProject} <ArrowUpRight aria-hidden size={20} />
               </span>
             </div>
           </Link>
@@ -116,7 +120,7 @@ export default async function ServicePage({ params }: Props) {
       <section id="deliverables" className="shell service-delivery">
         <div>
           <h2 className="section-title">
-            What You <span className="script-accent">Receive</span>
+            {t.whatYou} <span className="script-accent">{t.receive}</span>
           </h2>
           <p>{service.deliverables}</p>
         </div>
@@ -124,13 +128,13 @@ export default async function ServicePage({ params }: Props) {
       </section>
       <section id="planning" className="shell service-block service-planning">
         <h2 className="section-title">
-          Planning The <span className="script-accent">Build</span>
+          {t.planningThe} <span className="script-accent">{t.build}</span>
         </h2>
         <Accordion
           items={[
-            ["Budget and scope", service.budget],
-            ["Technical considerations", service.technical],
-            ["What can we start with?", service.faq],
+            [t.budgetAndScope, service.budget],
+            [t.technicalConsiderations, service.technical],
+            [t.whatCanWeStartWith, service.faq],
           ]}
         />
       </section>

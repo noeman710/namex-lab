@@ -1,3 +1,4 @@
+import { getMessages } from "@/i18n/server";
 import { PhotoHero } from "@/components/editorial/photo-hero";
 import { TextAnchor } from "@/components/transitions/color-layers";
 import { PageContent } from "@/components/page-content";
@@ -9,38 +10,42 @@ import { Action, Section } from "@/components/ui";
 import { initialObjectiveFor } from "@/content/objectives";
 import { email } from "@/content/studio";
 
-export const metadata: Metadata = { title: "Contact" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = (await getMessages()).contactPage;
+  return { title: t.contact };
+}
 export default async function ContactPage({
   searchParams,
 }: {
   searchParams: Promise<{ objective?: string | string[] }>;
 }) {
+  const t = (await getMessages()).contactPage;
+
   const { objective } = await searchParams;
   const initialObjective = initialObjectiveFor(objective);
   const inquiryTypes = [
-    "General inquiry",
-    "Business partnership",
-    "Existing client inquiry",
-    "Career question",
+    t.generalInquiry,
+    t.businessPartnership,
+    t.existingClientInquiry,
+    t.careerQuestion,
   ];
   return (
     <PageContent>
-      <PhotoHero title="Let’s talk" art="careers" next="inquiry">
-        <p>
-          Start with the thing you want to build or the problem you want to
-          solve.
-        </p>
-        <Action href="/contact/project">Open project inquiry</Action>
+      <PhotoHero title={t.letsTalk} art="careers" next="inquiry">
+        <p>{t.startWithTheThingYouWant}</p>
+        <Action href="/contact/project">{t.openProjectInquiry}</Action>
       </PhotoHero>
-      <Section id="inquiry" title="Start a project" className="editorial-split">
-        <Inquiry
-          configured={Boolean(process.env.NAMEXLAB_INQUIRY_URL)}
-          initialObjective={initialObjective}
-        />
+      <Section
+        accent
+        id="inquiry"
+        title={t.startAProject}
+        className="editorial-split"
+      >
+        <Inquiry initialObjective={initialObjective} />
       </Section>
       <Section
         id="direct"
-        title="Contact the studio"
+        title={t.contactTheStudio}
         className="editorial-split"
       >
         <div>
@@ -60,7 +65,7 @@ export default async function ContactPage({
               </TextAnchor>
             ))}
             <NavigationLink href="/careers">
-              Explore careers
+              {t.exploreCareers}
               <ArrowUpRight size={20} aria-hidden="true" />
             </NavigationLink>
           </div>

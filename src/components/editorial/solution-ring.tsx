@@ -1,4 +1,5 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { play } from "../sound";
 import { observeScroll } from "@/lib/observe-scroll";
@@ -21,6 +22,8 @@ const rotation = (step: number) =>
 const number = (index: number) => String(index + 1).padStart(2, "0");
 
 export function SolutionRing({ services }: { services: ServiceCard[] }) {
+  const t = useMessages().solutionRing;
+
   const last = services.length - 1;
   const stage = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -195,10 +198,10 @@ export function SolutionRing({ services }: { services: ServiceCard[] }) {
       >
         <header className="ring-heading">
           <h2>
-            Core <span className="script-accent">solutions</span>
+            {t.core} <span className="script-accent">{t.solutions}</span>
           </h2>
           <NavigationLink className="action" href="#services">
-            All solutions <List aria-hidden="true" />
+            {t.allSolutions} <List aria-hidden="true" />
           </NavigationLink>
         </header>
         <div
@@ -216,7 +219,9 @@ export function SolutionRing({ services }: { services: ServiceCard[] }) {
             touch.current = null;
             const point = event.changedTouches[0];
             const dx = x - point.clientX;
-            if (Math.abs(dx) > Math.max(42, Math.abs(point.clientY - y) * 1.5)) {
+            if (
+              Math.abs(dx) > Math.max(42, Math.abs(point.clientY - y) * 1.5)
+            ) {
               play("tap");
               go(active + Math.sign(dx));
             }
@@ -257,9 +262,9 @@ export function SolutionRing({ services }: { services: ServiceCard[] }) {
                     href={"/solutions/" + slug}
                     className="action"
                     tabIndex={i === active ? 0 : -1}
-                    aria-label={"Explore " + name}
+                    aria-label={t.explore + " " + name}
                   >
-                    Explore <ArrowUpRight aria-hidden="true" />
+                    {t.explore} <ArrowUpRight aria-hidden="true" />
                   </NavigationLink>
                 </div>
                 <span className="ring-shade" aria-hidden="true" />
@@ -280,14 +285,14 @@ export function SolutionRing({ services }: { services: ServiceCard[] }) {
         <div className="ring-controls">
           <button
             type="button"
-            aria-label="Previous solution"
+            aria-label={t.previousSolution}
             disabled={!active}
             onClick={() => go(active - 1)}
           >
             <ColorLayers />
             <ArrowLeft size={19} />
           </button>
-          <Tabs.List aria-label="Choose a solution">
+          <Tabs.List aria-label={t.chooseASolution}>
             {services.map((service, i) => (
               <Tabs.Trigger
                 key={service.slug}
@@ -304,7 +309,7 @@ export function SolutionRing({ services }: { services: ServiceCard[] }) {
           </Tabs.List>
           <button
             type="button"
-            aria-label="Next solution"
+            aria-label={t.nextSolution}
             disabled={active === last}
             onClick={() => go(active + 1)}
           >

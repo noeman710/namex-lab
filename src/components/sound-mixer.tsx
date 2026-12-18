@@ -1,4 +1,5 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { Popover } from "radix-ui";
 import { Play, X } from "lucide-react";
@@ -13,40 +14,42 @@ import {
 } from "./sound";
 import "./sound-mixer.css";
 
-const labels = { hover: "Hover", click: "Click", transition: "Transitions" };
-
 export function SoundMixer() {
+  const t = useMessages().soundMixer;
+
+  const labels = { hover: t.hover, click: t.click, transition: t.transitions };
+
   const on = useSound();
   const mix = useMix();
   return (
     <Popover.Root>
       <Popover.Trigger
         className="corner corner-top-right sound-toggle mix-trigger"
-        aria-label="Sound mix"
+        aria-label={t.soundMix}
       >
-        Mix
+        {t.mix}
       </Popover.Trigger>
       <Popover.Content
         className="sound-panel"
-        aria-label="Sound mix"
+        aria-label={t.soundMix}
         sideOffset={10}
         align="end"
         collisionPadding={12}
       >
         <div className="mix-heading">
           <h2>
-            Sound <em>Mix</em>
+            {t.sound} <em>{t.mix}</em>
           </h2>
-          <Popover.Close aria-label="Close sound mix">
+          <Popover.Close aria-label={t.closeSoundMix}>
             <X size={19} />
           </Popover.Close>
         </div>
         <div className="mix-tools">
           <button type="button" aria-pressed={on} onClick={toggleSound}>
-            Sound {on ? "on" : "off"}
+            {on ? t.soundOn : t.soundOff}
           </button>
           <button type="button" onClick={() => editMix()}>
-            Reset mix
+            {t.resetMix}
           </button>
         </div>
         {(Object.keys(voices) as Channel[]).map((channel) => {
@@ -62,19 +65,19 @@ export function SoundMixer() {
                 {voices[channel].map((name, i) => (
                   <button
                     type="button"
-                    key={name}
+                    key={t.presets[name]}
                     aria-pressed={alternate === Boolean(i)}
                     onClick={() => {
                       editMix(channel, { alternate: Boolean(i) });
                       preview(channel);
                     }}
                   >
-                    {name}
+                    {t.presets[name]}
                   </button>
                 ))}
                 <button
                   type="button"
-                  aria-label={"Preview " + label.toLowerCase()}
+                  aria-label={t.preview + " " + label.toLowerCase()}
                   disabled={!on || !level}
                   onClick={() => preview(channel)}
                 >
@@ -82,7 +85,7 @@ export function SoundMixer() {
                 </button>
               </div>
               <input
-                aria-label={label + " volume"}
+                aria-label={t.channelVolume.replace("{channel}", label)}
                 type="range"
                 min="0"
                 max="100"

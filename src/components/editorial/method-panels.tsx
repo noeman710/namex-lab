@@ -1,4 +1,5 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { observeScroll } from "@/lib/observe-scroll";
 import { Tabs } from "radix-ui";
@@ -22,6 +23,8 @@ export function MethodPanels({
 }: {
   items: readonly (readonly [string, string])[];
 }) {
+  const t = useMessages().methodPanels;
+
   const [active, setActive] = useState(0);
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -102,9 +105,9 @@ export function MethodPanels({
       }
     >
       <h2 className="section-title">
-        How we <span className="script-accent">build</span>
+        {t.howWe} <span className="script-accent">{t.build}</span>
       </h2>
-      <Tabs.List ref={track} aria-label="How we build" className="method-track">
+      <Tabs.List ref={track} aria-label={t.howWeBuild} className="method-track">
         {items.map(([title], index) => (
           <Tabs.Trigger
             key={title}
@@ -141,11 +144,11 @@ export function MethodPanels({
             >
               {last ? (
                 <>
-                  Back to start <RotateCcw size={18} />
+                  {t.backToStart} <RotateCcw size={18} />
                 </>
               ) : (
                 <>
-                  Next step <ArrowRight size={18} aria-hidden />
+                  {t.nextStep} <ArrowRight size={18} aria-hidden />
                 </>
               )}
             </button>

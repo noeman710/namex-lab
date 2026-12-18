@@ -1,4 +1,5 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { Tabs } from "radix-ui";
 import { useState } from "react";
@@ -54,11 +55,13 @@ export function FeatureDeck({
   title: string;
   features: Project["features"];
 }) {
+  const t = useMessages().workDetailFeatureDeck;
+
   const [index, setIndex] = useState(0);
   return (
     <section id="product" className="shell story-features">
       <h2 className="section-title">
-        Inside The <span className="script-accent">Product</span>
+        {t.insideThe} <span className="script-accent">{t.product}</span>
       </h2>
       <Tabs.Root
         className="story-deck"
@@ -66,7 +69,7 @@ export function FeatureDeck({
         value={String(index)}
         onValueChange={(v) => setIndex(Number(v))}
       >
-        <Tabs.List aria-label="Product features">
+        <Tabs.List aria-label={t.productFeatures}>
           {features.map((feature, i) => (
             <Tabs.Trigger className="story-tab" key={i} value={String(i)}>
               <ColorLayers />

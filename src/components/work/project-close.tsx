@@ -1,4 +1,5 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { ColorLayers } from "@/components/transitions/color-layers";
 import { useEffect, useCallback } from "react";
@@ -8,6 +9,8 @@ import { useRouteNavigation } from "@/components/transitions/route-navigation";
 import { markProjectReturn, readWorkPosition } from "./project-history";
 
 export function ProjectClose() {
+  const t = useMessages().workProjectClose;
+
   const router = useRouter();
   const navigate = useRouteNavigation();
   const close = useCallback(() => {
@@ -36,11 +39,11 @@ export function ProjectClose() {
     <button
       type="button"
       className="project-close"
-      aria-label="ESC Close project"
+      aria-label={t.eSCCloseProject}
       onClick={close}
     >
       <ColorLayers />
-      Esc <X size={19} aria-hidden="true" />
+      {t.esc} <X size={19} aria-hidden="true" />
     </button>
   );
 }

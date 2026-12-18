@@ -1,4 +1,5 @@
 "use client";
+import { useLocale, useMessages } from "@/i18n/client";
 
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -72,6 +73,9 @@ function ObjectiveArt({ art }: { art: Art }) {
 }
 
 export function Objectives() {
+  const { objectives: t, choices } = useMessages();
+  const locale = useLocale();
+
   const [active, setActive] = useState(0);
 
   return (
@@ -81,10 +85,10 @@ export function Objectives() {
       aria-labelledby="objectives-title"
     >
       <h2 className="section-title" id="objectives-title">
-        What do you want to <span className="script-accent">build?</span>
+        {t.whatDoYouWantTo} <span className="script-accent">{t.build}</span>
       </h2>
       <div className="objective-options">
-        {objectives.map(({ label, href, art, preview }, index) => (
+        {objectives.map(({ label, href, art, preview, previewFr }, index) => (
           <div
             key={art}
             data-art={art}
@@ -114,15 +118,15 @@ export function Objectives() {
                 {String(index + 1).padStart(2, "0")}
               </span>
               <ObjectiveArt art={art} />
-              <span className="objective-label">{label}</span>
+              <span className="objective-label">{choices[label]}</span>
             </button>
             <p id={`preview-${art}`} hidden={active !== index}>
-              {preview}
+              {locale === "fr" ? previewFr : preview}
             </p>
             <NavigationLink
               className="objective-link"
               href={href}
-              aria-label={label}
+              aria-label={choices[label]}
             >
               <ArrowUpRight aria-hidden size={22} />
             </NavigationLink>

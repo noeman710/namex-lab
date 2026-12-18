@@ -1,4 +1,5 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { useLayoutEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -18,6 +19,8 @@ import { LensTitle } from "./lens-title";
 import { bindProjectHover } from "./project-hover";
 
 export function ProjectIndex({ projects }: { projects: ProjectCard[] }) {
+  const t = useMessages().workProjectIndex;
+
   const windowRef = useRef<HTMLDivElement>(null);
   const preview = useRef<HTMLDivElement>(null);
   const hover = useRef<ReturnType<typeof bindProjectHover> | null>(null);
@@ -93,7 +96,7 @@ export function ProjectIndex({ projects }: { projects: ProjectCard[] }) {
   return (
     <section className="project-index" aria-labelledby="work-title">
       <h1 id="work-title" className="sr-only" data-title>
-        Our Work
+        {t.ourWork}
       </h1>
       <div
         className="project-loop shell"

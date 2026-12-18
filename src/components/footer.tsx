@@ -1,3 +1,4 @@
+import { getClientMessages, getMessages } from "@/i18n/server";
 import { primaryServiceCount } from "@/content/service-slots";
 import { TextAnchor } from "@/components/transitions/color-layers";
 import { ArrowUp, ArrowUpRight, Send } from "lucide-react";
@@ -6,7 +7,9 @@ import Link, { NavigationLink } from "./transitions/transition-link";
 import { email, navigation, policies, socialLinks } from "@/content/studio";
 import { getPublication } from "@/data/publication";
 
-function Postcard() {
+async function Postcard() {
+  const t = (await getMessages()).footer;
+
   return (
     <div className="footer-post">
       <div className="footer-letter">
@@ -14,14 +17,14 @@ function Postcard() {
           <span />
         </div>
         <h2>
-          Let’s <span className="script-accent">Talk</span>
+          {t.lets} <span className="script-accent">{t.talk}</span>
         </h2>
         <TextAnchor href={"mailto:" + email} className="footer-email">
           {email} <ArrowUpRight size="1em" aria-hidden />
         </TextAnchor>
         <div className="footer-send">
           <NavigationLink href="/contact/project" className="footer-project">
-            Start a project <Send size={17} aria-hidden />
+            {t.startAProject} <Send size={17} aria-hidden />
           </NavigationLink>
           <svg
             viewBox="0 0 220 74"
@@ -49,25 +52,28 @@ function Postcard() {
 }
 
 export async function Footer() {
+  const t = (await getMessages()).footer;
+
+  const { links } = await getClientMessages();
   const { featuredServices } = await getPublication();
   return (
     <footer id="footer" className="footer shell">
       <div className="footer-grid">
         <Postcard />
         <div className="footer-directory">
-          <nav aria-label="Studio">
-            <h2>Studio</h2>
-            {navigation.map(({ href, label }) => (
+          <nav aria-label={t.studio}>
+            <h2>{t.studio}</h2>
+            {navigation(links).map(({ href, label }) => (
               <NavigationLink key={href} href={href}>
                 <span>{label}</span>
               </NavigationLink>
             ))}
             <NavigationLink href="/contact">
-              <span>Get in touch</span>
+              <span>{t.getInTouch}</span>
             </NavigationLink>
           </nav>
-          <nav aria-label="Solutions">
-            <h2>Solutions</h2>
+          <nav aria-label={t.solutions}>
+            <h2>{t.solutions}</h2>
             {featuredServices
               .slice(0, primaryServiceCount)
               .map(({ slug, name }) => (
@@ -76,10 +82,11 @@ export async function Footer() {
                 </NavigationLink>
               ))}
             <NavigationLink href="/solutions">
-              <span>All solutions</span> <ArrowUpRight size="1em" aria-hidden />
+              <span>{t.allSolutions}</span>{" "}
+              <ArrowUpRight size="1em" aria-hidden />
             </NavigationLink>
           </nav>
-          <nav aria-label="Social media" className="footer-social">
+          <nav aria-label={t.socialMedia} className="footer-social">
             {socialLinks.map(({ label, href }) => (
               <TextAnchor
                 key={label}
@@ -97,7 +104,7 @@ export async function Footer() {
         <Link
           className="footer-logo"
           href="/#intro"
-          aria-label="Namexlab home"
+          aria-label={t.namexlabHome}
           draggable={false}
         >
           <RotatingSymbol wordmark />
@@ -105,22 +112,22 @@ export async function Footer() {
       </div>
       <div className="footer-base">
         <span>© {new Date().getUTCFullYear()} Namexlab</span>
-        <nav aria-label="Site information">
-          {policies.map(({ href, label }) => (
+        <nav aria-label={t.siteInformation}>
+          {policies(links).map(({ href, label }) => (
             <NavigationLink key={href} href={href}>
               <span>{label}</span>
             </NavigationLink>
           ))}
           <NavigationLink href="/sitemap">
-            <span>Site map</span>
+            <span>{t.siteMap}</span>
           </NavigationLink>
         </nav>
         <NavigationLink
           className="back-top"
           href="#top"
-          aria-label="Back to top"
+          aria-label={t.backToTop}
         >
-          Back to top <ArrowUp size={17} aria-hidden />
+          {t.backToTop} <ArrowUp size={17} aria-hidden />
         </NavigationLink>
       </div>
     </footer>

@@ -1,9 +1,11 @@
+import { getMessages } from "@/i18n/server";
 import { getPublication, staticSlugs } from "@/data/publication";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { ColorLayers } from "@/components/transitions/color-layers";
-import { CTA } from "@/components/ui";
+import { CTA } from "@/components/cta";
+
 import { SelectedWork } from "@/components/home";
 import { PhotoHero } from "@/components/editorial/photo-hero";
 import { NavigationLink } from "@/components/transitions/transition-link";
@@ -22,6 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CaseStudy({ params }: Props) {
+  const t = (await getMessages()).workDetailPage;
+
   const { slug } = await params;
   const { projects, services } = await getPublication();
   const project = projects.find((item) => item.slug === slug);
@@ -41,7 +45,7 @@ export default async function CaseStudy({ params }: Props) {
             rel="noopener noreferrer"
           >
             <ColorLayers />
-            Visit website <span className="sr-only">(opens in a new tab)</span>
+            {t.visitWebsite} <span className="sr-only">{t.opensInANewTab}</span>
             <ArrowUpRight aria-hidden size={16} />
           </a>
         </PhotoHero>
@@ -55,16 +59,16 @@ export default async function CaseStudy({ params }: Props) {
           <p>{project.overview}</p>
           <dl>
             <div>
-              <dt>Industry</dt>
+              <dt>{t.industry}</dt>
               <dd>{project.industry}</dd>
             </div>
             <div>
-              <dt>Product</dt>
+              <dt>{t.product}</dt>
               <dd>{project.format}</dd>
             </div>
             {service && (
               <div>
-                <dt>Solution</dt>
+                <dt>{t.solution}</dt>
                 <dd>
                   <NavigationLink href={"/solutions/" + service.slug}>
                     {service.name} <ArrowUpRight aria-hidden size={20} />

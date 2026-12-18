@@ -1,4 +1,5 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { ArrowDown, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import {
@@ -24,6 +25,8 @@ function position(el: HTMLButtonElement, x: number, y: number) {
 }
 
 export function CultureBoard() {
+  const t = useMessages().careersCultureBoard;
+
   const board = useRef<HTMLElement>(null);
   const [moved, setMoved] = useState(false);
   const muted = !useSound();
@@ -156,23 +159,19 @@ export function CultureBoard() {
       <div className="culture-board">
         <div className="culture-message">
           <h2 id="culture-title">
-            Life At <span className="script-accent">Namexlab</span>
+            {t.lifeAt} <span className="script-accent">Namexlab</span>
           </h2>
-          <p>
-            Designers and engineers share rough prototypes early. We try each
-            other’s work, question decisions and make the next version together.
-          </p>
+          <p>{t.designersAndEngineersShareRoughPrototypes}</p>
           <a href="#roles" className="action">
             <ColorLayers />
-            Explore roles <ArrowDown size={18} aria-hidden />
+            {t.exploreRoles} <ArrowDown size={18} aria-hidden />
           </a>
         </div>
         <span className="peel-hint" aria-hidden>
-          Pull to peel
+          {t.pullToPeel}
         </span>
         <span className="sr-only" id="sticker-help">
-          Pull across the sticker to peel it off, then release to place it. Use
-          arrow keys to move, Enter to turn, or Escape to cancel.
+          {t.pullAcrossTheStickerToPeel}
         </span>
         {stickers.map(([name, Icon]) => (
           <button
@@ -180,7 +179,7 @@ export function CultureBoard() {
             key={name}
             className="culture-sticker"
             data-round={name === "Smiley" || name === "Flower" || undefined}
-            aria-label={name + " sticker"}
+            aria-label={t.stickers[name]}
             aria-describedby="sticker-help"
             onPointerDown={start}
             onPointerMove={move}
@@ -220,7 +219,7 @@ export function CultureBoard() {
           type="button"
           className="culture-sound"
           onClick={toggleSound}
-          aria-label={muted ? "Enable site sounds" : "Mute site sounds"}
+          aria-label={muted ? t.enableSiteSounds : t.muteSiteSounds}
         >
           {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
         </button>
@@ -231,7 +230,7 @@ export function CultureBoard() {
           onClick={reset}
         >
           <RotateCcw size={16} aria-hidden />
-          Reset stickers
+          {t.resetStickers}
         </button>
       </div>
     </section>

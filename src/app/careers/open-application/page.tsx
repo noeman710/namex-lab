@@ -1,31 +1,34 @@
+import { getMessages } from "@/i18n/server";
 import { PhotoHero } from "@/components/editorial/photo-hero";
 import { PageContent } from "@/components/page-content";
 import type { Metadata } from "next";
 import { Application } from "@/components/forms/application";
 import { Section } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Spontaneous application" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = (await getMessages()).careersOpenApplicationPage;
+  return { title: t.spontaneousApplication };
+}
 
-export default function OpenApplication() {
+export default async function OpenApplication() {
+  const t = (await getMessages()).careersOpenApplicationPage;
+
   return (
     <PageContent>
       <PhotoHero
-        title="Spontaneous application"
+        title={t.spontaneousApplication}
         art="careers"
         next="application"
       >
-        <p>
-          Tell us what you’d like to work on and what you’d bring to the team.
-        </p>
+        <p>{t.tellUsWhatYoudLikeTo}</p>
       </PhotoHero>
       <Section
         id="application"
-        title="Your application"
+        title={t.yourApplication}
         className="editorial-split"
       >
         <Application
-          configured={Boolean(process.env.NAMEXLAB_APPLICATION_URL)}
-          question="What sort of work would you like to do in the Lab?"
+          question={t.question}
         />
       </Section>
     </PageContent>

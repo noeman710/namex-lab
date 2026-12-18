@@ -1,4 +1,5 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -9,6 +10,8 @@ import "./cookie-notice.css";
 const noticeKey = "namexlab-storage-notice-v1";
 
 export function CookieNotice() {
+  const t = useMessages().cookieNotice;
+
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
 
@@ -75,16 +78,13 @@ export function CookieNotice() {
           strokeLinecap="round"
         />
       </svg>
-      <h2 id="cookie-title">Cookies &amp; Storage</h2>
-      <p>
-        We use browser storage to remember the intro, sound settings and your
-        place in Work. No analytics or advertising cookies.
-      </p>
+      <h2 id="cookie-title">{t.cookiesAmpStorage}</h2>
+      <p>{t.weUseBrowserStorageToRemember}</p>
       <div>
-        <TransitionLink href="/cookies">Learn more</TransitionLink>
+        <TransitionLink href="/cookies">{t.learnMore}</TransitionLink>
         <button type="button" onClick={dismiss}>
           <ColorLayers />
-          Got it
+          {t.gotIt}
         </button>
       </div>
     </aside>

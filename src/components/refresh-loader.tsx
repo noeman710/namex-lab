@@ -1,4 +1,5 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import { finishLoaderAudio, startLoaderAudio } from "./sound";
@@ -7,6 +8,8 @@ import { ColorLayers } from "./transitions/color-layers";
 import { stickers } from "./stickers";
 
 export function RefreshLoader() {
+  const t = useMessages().refreshLoader;
+
   const counter = useRef<HTMLSpanElement>(null);
   const indicator = useRef<HTMLDivElement>(null);
 
@@ -141,7 +144,7 @@ export function RefreshLoader() {
           className="refresh-meter"
           ref={indicator}
           role="progressbar"
-          aria-label="Loading page"
+          aria-label={t.loadingPage}
           aria-valuenow={0}
         >
           <ColorLayers />

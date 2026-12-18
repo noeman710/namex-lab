@@ -1,5 +1,5 @@
 import { portfolioImage } from "@/lib/portfolio-image";
-import { CtaTunnel } from "./editorial/cta-tunnel";
+
 import { ColorLayers } from "@/components/transitions/color-layers";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
@@ -56,21 +56,9 @@ export function Cover({
   );
 }
 
-const accents: Record<string, string> = {
-  "The Lab": "Lab",
-  "Let’s talk": "talk",
-  "What are we building?": "building?",
-  "Featured insights": "insights",
-  "Latest insights": "insights",
-  "Selected work": "work",
-  "How we build": "build",
-  "Life at Namexlab": "Namexlab",
-  "Build with us": "us",
-  "Start a project": "project",
-};
-
-function DisplayTitle({ title }: { title: string }) {
-  const accent = accents[title];
+export function DisplayTitle({ title }: { title: string }) {
+  // Keep separated French punctuation with the final word.
+  const accent = title.match(/\S+(?:\s+[?!])?$/u)?.[0];
   if (!accent) return title;
   return (
     <>
@@ -82,19 +70,21 @@ function DisplayTitle({ title }: { title: string }) {
 
 export function Section({
   title,
+  accent = false,
   children,
   id,
   className = "",
 }: {
   title: string;
   children: ReactNode;
+  accent?: boolean;
   id?: string;
   className?: string;
 }) {
   return (
     <section id={id} className={"section shell " + className}>
       <h2 className="section-title" tabIndex={-1}>
-        <DisplayTitle title={title} />
+        {accent ? <DisplayTitle title={title} /> : title}
       </h2>
       {children}
     </section>
@@ -117,31 +107,9 @@ export function FeatureSection({
       <Cover name={cover} />
       <div>
         <h2 className="section-title" tabIndex={-1}>
-          <DisplayTitle title={title} />
+          {title}
         </h2>
         <div className="prose">{children}</div>
-      </div>
-    </section>
-  );
-}
-
-export function CTA({
-  title = "What are we building?",
-  text = "Tell us what you want to create or what needs to work better.",
-  href = "/contact",
-  label = "Start a project",
-}) {
-  return (
-    <section id="start" className="cta">
-      <CtaTunnel />
-      <div className="shell cta-inner">
-        <h2 tabIndex={-1}>
-          <DisplayTitle title={title} />
-        </h2>
-        <div>
-          <p>{text}</p>
-          <Action href={href}>{label}</Action>
-        </div>
       </div>
     </section>
   );

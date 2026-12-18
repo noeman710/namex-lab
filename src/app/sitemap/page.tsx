@@ -1,3 +1,4 @@
+import { getClientMessages, getMessages } from "@/i18n/server";
 import { PhotoHero } from "@/components/editorial/photo-hero";
 import { portfolioImage } from "@/lib/portfolio-image";
 import { getPublication } from "@/data/publication";
@@ -7,24 +8,29 @@ import { SiteDirectory } from "./site-directory";
 import { PageContent } from "@/components/page-content";
 import { policies } from "@/content/studio";
 
-export const metadata: Metadata = { title: "Site map" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = (await getMessages()).sitemapPage;
+  return { title: t.siteMap };
+}
 
 export default async function SiteMapPage() {
+  const t = (await getMessages()).sitemapPage;
+
   const { articles, jobs, projects, services } = await getPublication();
   const groups = [
     {
-      title: "Studio",
+      title: t.studio,
       links: [
-        { href: "/", label: "Home" },
-        { href: "/the-lab", label: "The Lab" },
-        { href: "/contact", label: "Contact" },
-        { href: "/contact/project", label: "Start a project" },
+        { href: "/", label: t.home },
+        { href: "/the-lab", label: t.theLab },
+        { href: "/contact", label: t.contact },
+        { href: "/contact/project", label: t.startAProject },
       ],
     },
     {
-      title: "Solutions",
+      title: t.solutions,
       links: [
-        { href: "/solutions", label: "All solutions" },
+        { href: "/solutions", label: t.allSolutions },
         ...services.map(({ slug, name }) => ({
           href: "/solutions/" + slug,
           label: name,
@@ -32,9 +38,9 @@ export default async function SiteMapPage() {
       ],
     },
     {
-      title: "Work",
+      title: t.work,
       links: [
-        { href: "/work", label: "All projects" },
+        { href: "/work", label: t.allProjects },
         ...projects.map(({ slug, title, image }) => ({
           href: "/work/" + slug,
           image: portfolioImage(image),
@@ -43,9 +49,9 @@ export default async function SiteMapPage() {
       ],
     },
     {
-      title: "Insights",
+      title: t.insights,
       links: [
-        { href: "/insights", label: "All insights" },
+        { href: "/insights", label: t.allInsights },
         ...articles.map((article) => ({
           href: articleHref(article),
           label: article.title,
@@ -53,23 +59,23 @@ export default async function SiteMapPage() {
       ],
     },
     {
-      title: "Careers",
+      title: t.careers,
       links: [
-        { href: "/careers", label: "Careers overview" },
+        { href: "/careers", label: t.careersOverview },
         ...jobs.flatMap(({ slug, title }) => [
           { href: "/careers/" + slug, label: title },
-          { href: `/careers/${slug}/apply`, label: `Apply for ${title}` },
+          { href: `/careers/${slug}/apply`, label: `${t.applyFor} ${title}` },
         ]),
-        { href: "/careers/open-application", label: "Spontaneous application" },
+        { href: "/careers/open-application", label: t.spontaneousApplication },
       ],
     },
-    { title: "Policies", links: policies },
+    { title: t.policies, links: policies((await getClientMessages()).links) },
   ];
 
   return (
     <PageContent>
-      <PhotoHero title="Site map" art="journal" next="directory">
-        <p>Find a page, project or article from across Namexlab.</p>
+      <PhotoHero title={t.siteMap} art="journal" next="directory">
+        <p>{t.findAPageProjectOrArticle}</p>
       </PhotoHero>
       <SiteDirectory groups={groups} />
     </PageContent>

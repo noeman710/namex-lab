@@ -1,4 +1,5 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import type { CSSProperties } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
@@ -46,14 +47,16 @@ function numberLabel(value: number) {
 }
 
 export function ServiceScore({ services }: { services: ServiceCard[] }) {
+  const t = useMessages().serviceScore;
+
   return (
     <div className="service-score shell">
       <div className="service-heading">
         <h2>
-          Core <span className="script-accent">solutions</span>
+          {t.core} <span className="script-accent">{t.solutions}</span>
         </h2>
         <NavigationLink className="action" href="/solutions">
-          All solutions <ArrowUpRight size={16} aria-hidden />
+          {t.allSolutions} <ArrowUpRight size={16} aria-hidden />
         </NavigationLink>
       </div>
       <ol className="service-stack">
@@ -90,9 +93,9 @@ export function ServiceScore({ services }: { services: ServiceCard[] }) {
                   <NavigationLink
                     href={`/solutions/${service.slug}`}
                     className="action"
-                    aria-label={`Explore solution, ${service.name}`}
+                    aria-label={`${t.exploreSolution}, ${service.name}`}
                   >
-                    Explore solution <ArrowUpRight size={16} aria-hidden />
+                    {t.exploreSolution} <ArrowUpRight size={16} aria-hidden />
                   </NavigationLink>
                 </div>
                 <ServiceArtwork index={variant} />
@@ -100,7 +103,7 @@ export function ServiceScore({ services }: { services: ServiceCard[] }) {
                   <button
                     type="button"
                     className="service-next"
-                    aria-label={`Next solution, ${next.name}`}
+                    aria-label={`${t.nextSolution}, ${next.name}`}
                     onClick={(event) => {
                       const item =
                         event.currentTarget.closest("li")?.nextElementSibling;

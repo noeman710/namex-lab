@@ -1,3 +1,4 @@
+import { getMessages } from "@/i18n/server";
 import { PhotoHero } from "@/components/editorial/photo-hero";
 import { PageContent } from "@/components/page-content";
 import type { Metadata } from "next";
@@ -8,9 +9,14 @@ import { getPublication, staticSlugs } from "@/data/publication";
 
 type Props = { params: Promise<{ slug: string }> };
 export const generateStaticParams = () => staticSlugs("jobs");
-export const metadata: Metadata = { title: "Job application" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = (await getMessages()).careersDetailApplyPage;
+  return { title: t.jobApplication };
+}
 
 export default async function ApplyPage({ params }: Props) {
+  const t = (await getMessages()).careersDetailApplyPage;
+
   const { slug } = await params;
   const { jobs } = await getPublication();
   const job = jobs.find((item) => item.slug === slug);
@@ -18,7 +24,7 @@ export default async function ApplyPage({ params }: Props) {
   return (
     <PageContent>
       <PhotoHero
-        title={"Apply for " + job.title}
+        title={t.applyFor + " " + job.title}
         art="careers"
         next="application"
       >
@@ -28,11 +34,10 @@ export default async function ApplyPage({ params }: Props) {
       </PhotoHero>
       <Section
         id="application"
-        title="Your application"
+        title={t.yourApplication}
         className="editorial-split"
       >
         <Application
-          configured={Boolean(process.env.NAMEXLAB_APPLICATION_URL)}
           jobSlug={slug}
           question={job.question}
         />

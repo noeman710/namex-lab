@@ -1,4 +1,5 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { useRef, useState } from "react";
 import Image from "next/image";
@@ -36,6 +37,8 @@ function Mark({ index }: { index: number }) {
 }
 
 export function SiteDirectory({ groups }: { groups: readonly Group[] }) {
+  const t = useMessages().sitemapSiteDirectory;
+
   const input = useRef<HTMLInputElement>(null);
   const directory = useRef<HTMLElement>(null);
   const [query, setQuery] = useState("");
@@ -81,7 +84,11 @@ export function SiteDirectory({ groups }: { groups: readonly Group[] }) {
   }
 
   return (
-    <div id="directory" className="site-map shell" data-section-name="Directory">
+    <div
+      id="directory"
+      className="site-map shell"
+      data-section-name={t.directory}
+    >
       <div className="map-tools">
         <div className="map-search" role="search">
           <Search size={22} aria-hidden />
@@ -89,8 +96,8 @@ export function SiteDirectory({ groups }: { groups: readonly Group[] }) {
             ref={input}
             type="text"
             inputMode="search"
-            aria-label="Search site map"
-            placeholder="Search pages and projects"
+            aria-label={t.searchSiteMap}
+            placeholder={t.searchPagesAndProjects}
             value={query}
             onChange={(event) => search(event.target.value)}
             onKeyDown={(event) => {
@@ -98,23 +105,23 @@ export function SiteDirectory({ groups }: { groups: readonly Group[] }) {
             }}
           />
           {query && (
-            <button onClick={clear} aria-label="Clear search">
+            <button onClick={clear} aria-label={t.clearSearch}>
               <X size={20} />
             </button>
           )}
         </div>
         <div className="map-status">
           <span role="status">
-            {total} {total === 1 ? "page" : "pages"}
+            {total} {total === 1 ? t.page : t.pages}
           </span>
           {total > 0 && (
             <button onClick={() => changeOpen(allOpen ? [] : titles)}>
-              {allOpen ? "Collapse all" : "Expand all"}
+              {allOpen ? t.collapseAll : t.expandAll}
             </button>
           )}
         </div>
       </div>
-      <nav ref={directory} aria-label="Namexlab site map">
+      <nav ref={directory} aria-label={t.namexlabSiteMap}>
         {sections.map(({ title, links, index }) => {
           const active = open.includes(title);
           return (
@@ -150,8 +157,8 @@ export function SiteDirectory({ groups }: { groups: readonly Group[] }) {
         })}
         {!total && (
           <div className="map-empty">
-            <p>No matching pages</p>
-            <button onClick={clear}>Show all pages</button>
+            <p>{t.noMatchingPages}</p>
+            <button onClick={clear}>{t.showAllPages}</button>
           </div>
         )}
       </nav>

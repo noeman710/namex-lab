@@ -148,8 +148,28 @@ input::file-selector-button {
     --link-cursor: url("/brand/pointer.svg") 14 3, pointer;
     --grab-cursor: url("/brand/grab.svg") 20 21, grab;
     --grabbing-cursor: url("/brand/grabbing.svg") 20 21, grabbing;
+    --select-cursor: url("/brand/select.svg") 5 4, pointer;
     --arrow-cursor: url("/brand/cursor.svg") 3 3, auto;
     cursor: var(--arrow-cursor);
+  }
+  :where(
+    input:not([type]),
+    input:is(
+      [type="text"],
+      [type="email"],
+      [type="url"],
+      [type="search"],
+      [type="tel"]
+    ),
+    textarea,
+    [contenteditable="true"],
+    main p,
+    article li,
+    .form-review dd
+  ) {
+    cursor:
+      url("/brand/text-select.svg") 13 16,
+      text;
   }
 }
 a[href],
@@ -171,8 +191,8 @@ main:focus {
   outline: none;
 }
 ::selection {
-  color: var(--chalk);
-  background: var(--slate);
+  color: black;
+  background: var(--sweep-lime);
 }
 [hidden] {
   display: none !important;

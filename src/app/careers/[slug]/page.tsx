@@ -1,3 +1,4 @@
+import { getMessages } from "@/i18n/server";
 import { PhotoHero } from "@/components/editorial/photo-hero";
 import { getPublication, staticSlugs } from "@/data/publication";
 import { PageContent } from "@/components/page-content";
@@ -15,6 +16,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function JobPage({ params }: Props) {
+  const t = (await getMessages()).careersDetailPage;
+
   const { slug } = await params;
   const { jobs } = await getPublication();
   const job = jobs.find((item) => item.slug === slug);
@@ -29,11 +32,11 @@ export default async function JobPage({ params }: Props) {
           <span>{job.mode}</span>
           <span>{job.contract}</span>
         </p>
-        <Action href={`/careers/${job.slug}/apply`}>Apply now</Action>
+        <Action href={`/careers/${job.slug}/apply`}>{t.applyNow}</Action>
       </PhotoHero>
       <Section
         id="responsibilities"
-        title="Responsibilities"
+        title={t.responsibilities}
         className="editorial-split"
       >
         <ul className="plain-list">
@@ -44,7 +47,7 @@ export default async function JobPage({ params }: Props) {
       </Section>
       <Section
         id="qualifications"
-        title="Qualifications"
+        title={t.qualifications}
         className="editorial-split"
       >
         <ul className="plain-list">
@@ -55,12 +58,11 @@ export default async function JobPage({ params }: Props) {
       </Section>
       <Section
         id="conditions"
-        title="Employment conditions"
+        title={t.employmentConditions}
         className="editorial-split"
       >
         <p className="lead">
-          This is a {job.contract.toLowerCase()} role in{" "}
-          {job.location} with a {job.mode.toLowerCase()} working arrangement.
+          {job.contract} · {job.location} · {job.mode}
         </p>
       </Section>
     </PageContent>

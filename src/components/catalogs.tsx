@@ -1,4 +1,5 @@
 "use client";
+import { useLocale, useMessages } from "@/i18n/client";
 
 import { ColorLayers } from "@/components/transitions/color-layers";
 import { StudioSelect } from "./forms/studio-select";
@@ -19,6 +20,8 @@ function Filter({
   onChange: (value: string) => void;
   options: string[];
 }) {
+  const t = useMessages().catalogs;
+
   const id = useId();
   return (
     <div className="filter-label">
@@ -27,7 +30,9 @@ function Filter({
         id={id}
         value={value}
         onChange={onChange}
-        allLabel={"All " + label.toLowerCase()}
+        allLabel={
+          useLocale() === "fr" ? t.all : t.all + " " + label.toLowerCase()
+        }
         options={options}
       />
     </div>
@@ -37,6 +42,8 @@ function Filter({
 const options = (values: Iterable<string>) => [...new Set(values)];
 
 export function InsightsCatalog({ articles }: { articles: ArticleCard[] }) {
+  const t = useMessages().catalogs;
+
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
   const query = search.trim().toLowerCase();
@@ -51,25 +58,25 @@ export function InsightsCatalog({ articles }: { articles: ArticleCard[] }) {
     <>
       <div className="filters">
         <label className="filter-label">
-          Search insights
+          {t.searchInsights}
           <span className="search-field">
             <Search size={17} aria-hidden="true" />
             <input
               type="search"
-              placeholder="Search articles"
+              placeholder={t.searchArticles}
               value={search}
               onChange={(event) => setSearch(event.target.value)}
             />
           </span>
         </label>
         <Filter
-          label="Categories"
+          label={t.categories}
           value={category}
           onChange={setCategory}
           options={options(articles.map((item) => item.category))}
         />
         <p role="status" className="meta">
-          {visible.length} {visible.length === 1 ? "article" : "articles"}
+          {visible.length} {visible.length === 1 ? t.article : t.articles}
         </p>
       </div>
       {visible.length ? (
@@ -80,7 +87,7 @@ export function InsightsCatalog({ articles }: { articles: ArticleCard[] }) {
         </div>
       ) : (
         <div className="empty">
-          <p>No articles match your search.</p>
+          <p>{t.noArticlesMatchYourSearch}</p>
           <button
             className="action action-secondary"
             onClick={() => {
@@ -89,7 +96,7 @@ export function InsightsCatalog({ articles }: { articles: ArticleCard[] }) {
             }}
           >
             <ColorLayers />
-            Clear search and filters
+            {t.clearSearchAndFilters}
           </button>
         </div>
       )}
@@ -98,6 +105,8 @@ export function InsightsCatalog({ articles }: { articles: ArticleCard[] }) {
 }
 
 export function JobsCatalog({ jobs }: { jobs: JobCard[] }) {
+  const t = useMessages().catalogs;
+
   const [department, setDepartment] = useState("");
   const [mode, setMode] = useState("");
   const visible = jobs.filter(
@@ -109,19 +118,19 @@ export function JobsCatalog({ jobs }: { jobs: JobCard[] }) {
     <>
       <div className="filters">
         <Filter
-          label="Departments"
+          label={t.departments}
           value={department}
           onChange={setDepartment}
           options={options(jobs.map((job) => job.department))}
         />
         <Filter
-          label="Working modes"
+          label={t.workingModes}
           value={mode}
           onChange={setMode}
           options={options(jobs.map((job) => job.mode))}
         />
         <p role="status" className="meta">
-          {visible.length} {visible.length === 1 ? "role" : "roles"}
+          {visible.length} {visible.length === 1 ? t.role : t.roles}
         </p>
       </div>
       {visible.length ? (
@@ -144,8 +153,8 @@ export function JobsCatalog({ jobs }: { jobs: JobCard[] }) {
         <div className="empty">
           <p>
             {jobs.length
-              ? "No roles match these filters."
-              : "There are no open roles right now."}
+              ? t.noRolesMatchTheseFilters
+              : t.thereAreNoOpenRolesRight}
           </p>
           {jobs.length > 0 && (
             <button
@@ -156,7 +165,7 @@ export function JobsCatalog({ jobs }: { jobs: JobCard[] }) {
               }}
             >
               <ColorLayers />
-              Clear filters
+              {t.clearFilters}
             </button>
           )}
         </div>

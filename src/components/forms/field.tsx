@@ -1,3 +1,6 @@
+"use client";
+import { useMessages } from "@/i18n/client";
+import { cvMaxMB } from "@/data/form-contracts";
 import type { ReactNode } from "react";
 import { NavigationLink } from "@/components/transitions/transition-link";
 
@@ -14,6 +17,7 @@ export function Field({
   hint?: string;
   children: ReactNode;
 }) {
+  const { validation, formsApplication } = useMessages();
   return (
     <div className="form-field">
       <label htmlFor={name}>{label}</label>
@@ -25,28 +29,39 @@ export function Field({
       {children}
       {error && (
         <p id={name + "-error"} className="field-error" role="alert">
-          {error}
+          {validation[error as keyof typeof validation] ??
+            (name === "cv"
+              ? formsApplication.cvInvalid.replace("{size}", String(cvMaxMB))
+              : error)}
         </p>
       )}
     </div>
   );
 }
 
-export function Notice({ configured }: { configured: boolean }) {
+export function PrivacyNotice() {
+  const t = useMessages().formsField;
+
   return (
     <p className="form-notice">
-      {!configured && (
-        <>
-          Online submissions are currently unavailable.{" "}
-          <NavigationLink href="/contact#direct">
-            Contact the studio
-          </NavigationLink>
-          .
-          <br />
-        </>
-      )}
-      For details on how we use your information,{" "}
-      <NavigationLink href="/privacy">read our privacy policy</NavigationLink>.
+      {t.forDetailsOnHowWeUse}{" "}
+      <NavigationLink href="/privacy">{t.readOurPrivacyPolicy}</NavigationLink>.
     </p>
+  );
+}
+
+export function FormProgress({
+  steps,
+  current,
+}: {
+  steps: readonly { title: string }[];
+  current: number;
+}) {
+  return (
+    <div className="form-progress" aria-hidden="true">
+      {steps.map(({ title }, index) => (
+        <span key={title} data-progress={current >= index} />
+      ))}
+    </div>
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { observeScroll } from "@/lib/observe-scroll";
 import Image from "next/image";
@@ -44,7 +45,9 @@ function layout(offset: number, height: number) {
 }
 
 export function Campanile({ stories }: { stories: Story[] }) {
-  const { handlers, cursor } = useArrowCursor("Read");
+  const t = useMessages().campanile;
+
+  const { handlers, cursor } = useArrowCursor(t.read);
   const viewport = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const count = stories.length;
@@ -249,7 +252,7 @@ export function Campanile({ stories }: { stories: Story[] }) {
       data-single={count === 1}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Insights"
+      aria-label={t.insights}
     >
       <div className="campanile-title" aria-live="polite" aria-atomic="true">
         <span>
@@ -267,7 +270,7 @@ export function Campanile({ stories }: { stories: Story[] }) {
         className="campanile-window"
         tabIndex={0}
         role="group"
-        aria-label="Scroll or drag vertically, or use the up and down keys. Press Enter to read."
+        aria-label={t.scrollOrDragVerticallyOrUse}
       >
         <div className="campanile-deck">
           {stories.map((story, slot) => {

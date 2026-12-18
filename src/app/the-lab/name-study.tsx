@@ -1,17 +1,20 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { Tabs } from "radix-ui";
 
-const parts = [
-  ["Name", "Identity", "What’s the idea, and who is it for?"],
-  ["X", "Potential", "What could it become? We test the possibilities."],
-  ["lab", "Experimentation", "We design, build and test a working version."],
-];
-
 export function NameStudy() {
+  const t = useMessages().theLabNameStudy;
+
+  const parts = [
+    ["Name", t.identity, t.whatsTheIdeaAndWhoIs],
+    ["X", t.potential, t.whatCouldItBecomeWeTest],
+    ["lab", t.experimentation, t.weDesignBuildAndTestA],
+  ];
+
   return (
     <section id="name" className="shell lab-name">
-      <h2 id="name-heading">What The Name Means</h2>
+      <h2 id="name-heading">{t.whatTheNameMeans}</h2>
       <Tabs.Root defaultValue="Name">
         <Tabs.List aria-labelledby="name-heading">
           {parts.map(([part]) => (

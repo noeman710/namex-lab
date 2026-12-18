@@ -1,4 +1,5 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { useLayoutEffect, useRef } from "react";
 import "./section-progress.css";
@@ -15,28 +16,30 @@ function shuffledColors(previous: string) {
   return colors;
 }
 
-const labels: Record<string, string> = {
-  intro: "Introduction",
-  lab: "The Lab",
-  objectives: "Objectives",
-  working: "Working with us",
-  start: "Start a project",
-  footer: "Footer",
-};
-
-function sectionName(section: HTMLElement) {
-  return (
-    section.dataset.sectionName ??
-    labels[section.id] ??
-    section.querySelector("h1, h2")?.textContent?.trim() ??
-    section.id.replaceAll("-", " ")
-  );
-}
-
 export function SectionProgress({ loop = false }: { loop?: boolean }) {
+  const t = useMessages().sectionProgress;
+
   const ref = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
+    const labels: Record<string, string> = {
+      intro: t.introduction,
+      lab: t.theLab,
+      objectives: t.objectives,
+      working: t.workingWithUs,
+      start: t.startAProject,
+      footer: t.footer,
+    };
+
+    function sectionName(section: HTMLElement) {
+      return (
+        section.dataset.sectionName ??
+        labels[section.id] ??
+        section.querySelector("h1, h2")?.textContent?.trim() ??
+        section.id.replaceAll("-", " ")
+      );
+    }
+
     const meter = ref.current!;
     const container = meter.parentElement!;
     const sections = Array.from(
@@ -144,14 +147,14 @@ export function SectionProgress({ loop = false }: { loop?: boolean }) {
       window.removeEventListener("resize", measure);
       window.removeEventListener("scroll", schedule);
     };
-  }, [loop]);
+  }, [loop, t]);
 
   return (
     <div
       ref={ref}
       className="section-progress"
       role="progressbar"
-      aria-label="Section progress"
+      aria-label={t.sectionProgress}
       aria-valuenow={0}
       hidden
     >

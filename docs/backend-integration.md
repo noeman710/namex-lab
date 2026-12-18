@@ -21,14 +21,21 @@ Open http://localhost:3000. Before shipping, stop the dev process and run `pnpm 
 | NAMEXLAB_APPLICATION_URL | Multipart POST receiver | Submission returns 503 |
 | NAMEXLAB_ALLOW_INDEXING | Exact string `true` removes the global robots restriction | Global noindex, nofollow |
 
-Set these in the build and running server environments. Rebuild after changing them because some pages render at build time, including the careers form configuration. Use trusted HTTPS destinations in production. Keep secrets outside URLs, client bundles and logs. The existing fetches send no authorization token. Add any service authentication in the server loader and route handler together with receiver-side verification. Keep preview deployments access controlled separately from indexing.
+Set these in the build and running server environments. Rebuild after changing them to refresh build-time route parameters. Use trusted HTTPS destinations in production. Keep secrets outside URLs, client bundles and logs. The existing fetches send no authorization token. Add any service authentication in the server loader and route handler together with receiver-side verification. Keep preview deployments access controlled separately from indexing.
 
 ## 2. Data flow and ownership
 
 1. [The loader](../src/data/publication.ts) reads local arrays or fetches JSON with `Accept: application/json`. It rejects redirects and non-success responses and times out after eight seconds. React cache shares the parsed result within a render. Next requests revalidation after 300 seconds under the tag `publication`. Cached content may remain visible longer. No publish webhook is installed.
 2. [The schema](../src/data/contracts.ts) validates the whole snapshot and references. A configured feed failure raises an error on a fresh read. There is no automatic switch to local data. The shared layout depends on this feed, so a bad release can affect every page. Errors identify field paths.
 3. Pages under `src/app` request this data on the server. The loader also builds service cards, featured slots and a slug-to-name map. Components under `src/components` handle rendering, transitions and interaction. Keep database calls and secrets out of client components.
-4. Detail routes use slugs for links and static generation. Make the feed reachable during build and at runtime. Test added and removed URLs after publishing. Rebuild for new static assets and when a full route refresh is required. The human-readable directory is at `/sitemap`.
+4. Detail routes use slugs for links and build-time route parameters. Make the feed reachable during build and at runtime. Test added and removed URLs after publishing. Rebuild for new static assets and when a full route refresh is required. The human-readable directory is at `/sitemap`.
+
+### English and French
+
+- English is the default. The EN/FR menu uses a server action to set the HTTP-only `namexlab-language` preference cookie for one year. The URL stays the same. HTML is rendered per request, so avoid sharing a cached HTML response across languages.
+- Edit component copy in paired `src/i18n/server.{en,fr}.json` and `src/i18n/client.{en,fr}.json` dictionaries. Only the selected client dictionary is passed to interactive components. Edit local English records in `src/content` and their French equivalents in `src/content/fr`.
+- The publication endpoint receives `Accept-Language: en` or `Accept-Language: fr`. Return a complete snapshot in that language and vary any intermediary cache by this header. The build requests English slugs. Keep slugs, references, URLs, image keys and icon names identical across languages. The experiment category is `Lab Experiments` in English and `Expériences du lab` in French.
+- Localized inquiry labels are for display. Both languages use the same English objective and stage values for form submissions and query parameters. Check switching languages on a detail page and on a partially completed form before publishing translations.
 
 ### Create the first snapshot
 
@@ -59,7 +66,7 @@ Each project needs at least one feature. Prefer objects like `{"title":"Search",
 
 - The first project supplies the Work menu preview. The home grid uses all projects in order and repeats its layout every six. Related work uses up to five after excluding the current project. Project pages use `/work/<slug>`. A project's service and a service's featured project are independent references. Import both collections before resolving those relationships.
 - [Service slots](../src/content/service-slots.ts) preserve the illustrated layout. The primary group is saas-development, digital-solutions and blockchain. Supporting slots are strategy-design, web-experiences, growth-marketing and immersive-experiences. Other services can appear in the directory and at `/solutions/<slug>` with fallback artwork. Changing the seven requires an artwork and navigation review.
-- The home Insights section takes the first six articles. Publish in display order. [Article links](../src/data/article-route.ts) use `/insights/experiments/<slug>` for the exact category `Lab Experiments` and `/insights/<slug>` otherwise. Changing that category changes the public link.
+- The home Insights section takes the first six articles. Publish in display order. [Article links](../src/data/article-route.ts) use `/insights/experiments/<slug>` for the experiment category in either language and `/insights/<slug>` otherwise. Changing that category changes the public link.
 - [Image mapping](../src/lib/portfolio-image.ts) translates keys to local WebP files. The seven service keys use `public/images/services`. Other keys use `public/images/portfolio` with aliases for linkalya, scanvivo, batiscan, collatera and hotel-tarik. Send the key without path or extension. Deploy files before the snapshot. Schema validation cannot detect missing files. Test crops, overlays, hero trails and hover previews. Remote uploads need a separate asset resolver and image configuration before publishing.
 - Team, partners, use cases, studio navigation, contact details and objectives remain local in `src/content`. Policy text, section copy, motion timings, stickers, fonts and presentation rules also ship with the frontend. New feed properties alone will not change these. Check [asset notes](assets.md) before replacing licensed files.
 

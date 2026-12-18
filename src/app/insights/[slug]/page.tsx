@@ -1,3 +1,4 @@
+import { getMessages, getLocale } from "@/i18n/server";
 import { serviceArt } from "@/lib/portfolio-image";
 import { PhotoHero } from "@/components/editorial/photo-hero";
 import { getPublication, staticSlugs } from "@/data/publication";
@@ -17,6 +18,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: article?.title, description: article?.summary };
 }
 export default async function ArticlePage({ params }: Props) {
+  const t = (await getMessages()).insightsDetailPage;
+
   const { slug } = await params;
   const { articles, services } = await getPublication();
   const article = articles.find((item) => item.slug === slug);
@@ -28,10 +31,13 @@ export default async function ArticlePage({ params }: Props) {
         <p>{article.summary}</p>
         <p className="meta meta-group">
           <time dateTime={article.date}>
-            {new Date(article.date).toLocaleDateString("en-GB", {
-              dateStyle: "long",
-              timeZone: "UTC",
-            })}
+            {new Date(article.date).toLocaleDateString(
+              (await getLocale()) === "fr" ? "fr-FR" : "en-GB",
+              {
+                dateStyle: "long",
+                timeZone: "UTC",
+              },
+            )}
           </time>
           <span>{article.time}</span>
         </p>
@@ -53,7 +59,7 @@ export default async function ArticlePage({ params }: Props) {
       {service && (
         <FeatureSection
           id="solution"
-          title="Related solution"
+          title={t.relatedSolution}
           cover={serviceArt(service.slug)}
         >
           <p>{service.summary}</p>
@@ -62,7 +68,7 @@ export default async function ArticlePage({ params }: Props) {
           </Action>
         </FeatureSection>
       )}
-      <Section id="read-next" title="Read next" className="journal-related">
+      <Section id="read-next" title={t.readNext} className="journal-related">
         <div className="article-grid">
           {articles
             .filter((item) => item.slug !== article.slug)

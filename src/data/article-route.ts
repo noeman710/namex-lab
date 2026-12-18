@@ -1,7 +1,7 @@
 import type { ArticleCard } from "./contracts";
 
 export function isExperiment(article: Pick<ArticleCard, "category">) {
-  return article.category === "Lab Experiments";
+  return ["Lab Experiments", "Expériences du lab"].includes(article.category);
 }
 
 export function articleHref(article: Pick<ArticleCard, "category" | "slug">) {

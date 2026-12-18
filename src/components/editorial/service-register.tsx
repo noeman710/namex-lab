@@ -1,4 +1,5 @@
 "use client";
+import { useMessages } from "@/i18n/client";
 
 import { memo, useState, type CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -72,6 +73,8 @@ const tone = (i: number) =>
   ({ "--print-color": prints[i % prints.length].color }) as CSSProperties;
 
 export function ServiceRegister({ services }: { services: ServiceCard[] }) {
+  const t = useMessages().serviceRegister;
+
   const [selected, select] = useState<string>();
   const index = Math.max(
     0,
@@ -86,7 +89,7 @@ export function ServiceRegister({ services }: { services: ServiceCard[] }) {
     >
       <div className="register-preview">
         <h2 id="solutions-title" className="section-title" tabIndex={-1}>
-          All <span className="script-accent">solutions</span>
+          {t.all} <span className="script-accent">{t.solutions}</span>
         </h2>
         <div className="register-art" style={tone(index)} aria-hidden="true">
           <span className="register-count">

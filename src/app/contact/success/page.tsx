@@ -1,25 +1,28 @@
+import { getMessages } from "@/i18n/server";
 import { PhotoHero } from "@/components/editorial/photo-hero";
 import { PageContent } from "@/components/page-content";
 import type { Metadata } from "next";
 import { Action } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Inquiry confirmation" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = (await getMessages()).contactSuccessPage;
+  return { title: t.inquiryConfirmation };
+}
 
-export default function InquirySuccess() {
+export default async function InquirySuccess() {
+  const t = (await getMessages()).contactSuccessPage;
+
   return (
     <PageContent>
       <PhotoHero
         id="confirmation"
-        title="Inquiry received"
+        title={t.inquiryReceived}
         art="careers"
         next="footer"
       >
-        <p>
-          Thank you for telling us about your project. Our team will review your
-          inquiry.
-        </p>
+        <p>{t.thankYouForTellingUsAbout}</p>
         <Action href="/contact/project" kind="secondary">
-          Start another inquiry
+          {t.startAnotherInquiry}
         </Action>
       </PhotoHero>
     </PageContent>

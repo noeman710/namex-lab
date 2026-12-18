@@ -1,23 +1,27 @@
+import { getMessages } from "@/i18n/server";
 import { PhotoHero } from "@/components/editorial/photo-hero";
 import { PageContent } from "@/components/page-content";
 import type { Metadata } from "next";
 import { Section } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Cookies and settings" };
-export default function CookiesPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const t = (await getMessages()).cookiesPage;
+  return { title: t.cookiesAndSettings };
+}
+export default async function CookiesPage() {
+  const t = (await getMessages()).cookiesPage;
+
   return (
     <PageContent>
-      <PhotoHero title="Cookies and settings" art="ledger" next="storage">
-        <p>How this site remembers your viewing preferences.</p>
+      <PhotoHero title={t.cookiesAndSettings} art="ledger" next="storage">
+        <p>{t.howThisSiteRemembersYourViewing}</p>
       </PhotoHero>
-      <Section id="storage" title="Browser storage" className="editorial-split">
-        <p className="lead">
-          This site sets no analytics or advertising cookies. Session storage
-          remembers the opening animation and your position in the project index
-          until you close this tab. When you dismiss the storage notice, we save
-          that choice in local storage. We also remember your sound setting on
-          this device until you clear this site’s data.
-        </p>
+      <Section
+        id="storage"
+        title={t.browserStorage}
+        className="editorial-split"
+      >
+        <p className="lead">{t.thisSiteSetsNoAnalyticsOr}</p>
       </Section>
     </PageContent>
   );

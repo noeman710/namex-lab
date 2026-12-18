@@ -4,7 +4,7 @@ import { palette, play, toggleSound, useSiteAudio, useSound } from "./sound";
 import { SoundMixer } from "./sound-mixer";
 import Image from "next/image";
 import { portfolioImage } from "@/lib/portfolio-image";
-import { stickers } from "./stickers";
+import { menuStickers } from "./stickers";
 import { ColorLayers, TextAnchor } from "@/components/transitions/color-layers";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { Dialog } from "radix-ui";
@@ -35,6 +35,23 @@ const artwork: Record<string, string> = {
 
 type MenuService = Pick<ServiceCard, "slug" | "name">;
 
+const cardStickers: Record<string, keyof typeof menuStickers> = {
+  "/": "Smile",
+  "/solutions": "Code",
+  "/work": "Pointer",
+  "/the-lab": "Orbit",
+  "/insights": "Pencil",
+  "/careers": "Star",
+  "/contact": "Flower",
+  "/solutions/saas-development": "Code",
+  "/solutions/digital-solutions": "Pointer",
+  "/solutions/blockchain": "Orbit",
+  "/solutions/strategy-design": "Pencil",
+  "/solutions/web-experiences": "Pointer",
+  "/solutions/growth-marketing": "Star",
+  "/solutions/immersive-experiences": "Orbit",
+};
+
 function MenuPreview({
   workImage,
   href,
@@ -49,8 +66,8 @@ function MenuPreview({
   const art =
     href === "/work" ? workImage : (service?.slug ?? artwork[href] ?? "home");
   const label = service?.name ?? page?.label ?? "Home";
-  const Sticker =
-    stickers[art === "contact" || art === "lab" || href === "/work" ? 3 : 0][1];
+  const sticker = cardStickers[href] ?? "Smile";
+  const Sticker = menuStickers[sticker];
   return (
     <div className="menu-preview" aria-hidden="true">
       <div className="menu-stack">
@@ -76,7 +93,7 @@ function MenuPreview({
           >
             {label}
           </span>
-          <div className="menu-sticker">
+          <div className="menu-sticker" data-sticker={sticker}>
             <Sticker />
           </div>
         </div>

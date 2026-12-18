@@ -39,7 +39,7 @@
 .exhibit-content .script-accent {
   display: block;
   margin-left: 0.82em;
-  margin-top: .13em;
+  margin-top: 0.13em;
   color: var(--tone);
 }
 .exhibit-choices {
@@ -187,7 +187,7 @@
     --art-x: 0px;
     --art-y: calc(
       var(--top) + var(--title) + 2svh + (var(--card) - var(--caption)) / 2 -
-        50dvh
+        var(--art-center, 50dvh)
     );
     --art-size: min(82vw, var(--card) - var(--caption));
   }
@@ -286,6 +286,44 @@
       to {
         translate: none;
       }
+    }
+  }
+  @media (max-width: 1024px) and (orientation: portrait) {
+    /* Keep the scroll distance constant as mobile browser bars move. */
+    html[data-hydrated] .supporting:has(+ .solution-band)::after {
+      height: 270svh;
+    }
+    /* The ring must cover the largest viewport even with the toolbar hidden.
+       Only the controls need to fit the currently visible screen. */
+    html[data-hydrated] .supporting:has(+ .solution-band) .service-exhibit {
+      --art-center: 50lvh;
+      height: 100lvh;
+    }
+    html[data-hydrated] .supporting:has(+ .solution-band) .exhibit-content {
+      height: 100dvh;
+    }
+    html[data-hydrated] .supporting + .solution-band {
+      display: flow-root;
+      margin-top: -100lvh;
+      view-timeline-name: none;
+    }
+    /* Start the posters behind the ring one screen early. The matching
+       spacer releases the sticky layer exactly at the original #core anchor. */
+    html[data-hydrated] .supporting + .solution-band::before {
+      content: "";
+      display: block;
+      margin-top: -100svh;
+    }
+    html[data-hydrated] .supporting + .solution-band::after {
+      content: "";
+      display: block;
+      height: 100svh;
+    }
+    html[data-hydrated] .supporting + .solution-band > .service-score {
+      position: sticky;
+      top: 0;
+      animation: none;
+      translate: none;
     }
   }
 }

@@ -185,17 +185,9 @@ export function toggleSound() {
 export function play(cue: Cue, index = 0, previewing = false) {
   if (!enabled || document.hidden) return;
   const menu = cue === "open" || cue === "close";
-  if (menu || cue === "tap") unlock();
+  if (!context || menu || cue === "tap") unlock();
   const trail = cue === "photo" || cue === "sticker";
   const hover = trail || cue === "pop" || cue === "water" || cue === "elastic";
-  if (!context && hover) {
-    // A tab may skip the intro. Only play hover sounds if autoplay is available.
-    try {
-      context = new AudioContext();
-    } catch {
-      return;
-    }
-  }
   const ctx = context;
   if (!ctx) return;
   const now = performance.now();

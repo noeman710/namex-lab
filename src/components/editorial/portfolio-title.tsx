@@ -2,7 +2,7 @@
 
 import { portfolioImage } from "@/lib/portfolio-image";
 import { play } from "@/components/sound";
-import { stickers } from "@/components/stickers";
+import { trailStickers } from "@/components/stickers";
 import Image from "next/image";
 import { RotatingSymbol } from "./rotating-symbol-view";
 import {
@@ -277,7 +277,7 @@ export function PortfolioTitle({ covers }: { covers: string[] }) {
               alt=""
             />
           ))}
-          {stickers.map(([name, Icon]) => (
+          {trailStickers.map(([name, Icon]) => (
             <span key={name} className="trail-sticker" data-sticker={name}>
               <Icon />
             </span>

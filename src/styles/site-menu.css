@@ -315,6 +315,18 @@
   rotate: 23deg;
   filter: drop-shadow(0 4px 3px #0002);
 }
+.menu-sticker[data-sticker="Pencil"] {
+  width: 50%;
+  top: 0;
+}
+.menu-sticker[data-sticker="Orbit"] {
+  width: 42%;
+  rotate: 4deg;
+}
+.menu-sticker[data-sticker="Pointer"] {
+  width: 30%;
+  rotate: 8deg;
+}
 .menu-sticker svg {
   width: 100%;
   display: block;
